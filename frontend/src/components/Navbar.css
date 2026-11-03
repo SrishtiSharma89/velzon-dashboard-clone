@@ -1,4 +1,3 @@
-
 .navbar {
   height: 70px;
   background-color: #ffffff;
@@ -12,16 +11,27 @@
   z-index: 100;
 }
 
-.navbar-search input {
-  width: 250px;
+/* Search */
+.navbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
   padding: 10px 15px;
-  border: none;
-  border-radius: 5px;
   background-color: #f3f3f9;
+  border-radius: 5px;
+  color: #878a99;
+}
+
+.navbar-search input {
+  width: 100%;
+  border: none;
   outline: none;
+  background: transparent;
   font-size: 14px;
 }
 
+/* Right section */
 .navbar-right {
   display: flex;
   align-items: center;
@@ -29,17 +39,42 @@
 }
 
 .navbar-icon {
+  position: relative;
   border: none;
   background: transparent;
-  font-size: 20px;
+  color: #878a99;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.navbar-icon:hover {
+  color: #405189;
+}
+
+.notification-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: #f06548;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+
+/* Profile */
 .navbar-profile {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
   cursor: pointer;
+  color: #343a40;
+  text-align: left;
 }
 
 .navbar-profile img {
@@ -50,12 +85,53 @@
 
 .navbar-profile h4 {
   font-size: 13px;
-  color: #343a40;
   margin: 0;
 }
 
 .navbar-profile p {
   font-size: 11px;
   color: #878a99;
-  margin: 3px 0 0;
+  margin-top: 3px;
+}
+
+/* Dropdowns */
+.dropdown-container {
+  position: relative;
+}
+
+.navbar-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 240px;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  color: #343a40;
+  z-index: 300;
+}
+
+.navbar-dropdown h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.navbar-dropdown p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 5px;
+  font-size: 13px;
+  color: #878a99;
+  cursor: pointer;
+}
+
+.navbar-dropdown p:hover {
+  color: #405189;
+  background-color: #f3f3f9;
+}
+
+.profile-dropdown {
+  width: 180px;
 }

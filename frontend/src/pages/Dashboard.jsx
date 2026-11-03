@@ -6,6 +6,9 @@ import {
   Wallet,
   TrendingUp
 } from 'lucide-react';
+import RevenueChart from '../components/RevenueChart';
+import SalesChart from '../components/SalesChart';
+import RecentOrders from '../components/RecentOrders';
 
 function Dashboard() {
   const [stats, setStats] = useState(null);
@@ -69,8 +72,16 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
       <div className="dashboard-heading">
-        <h1>Dashboard</h1>
-        <p>Welcome to your dashboard!</p>
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome to your dashboard!</p>
+        </div>
+
+        <div className="breadcrumb">
+          <span>Dashboards</span>
+          <span>/</span>
+          <strong>Dashboard</strong>
+        </div>
       </div>
 
       <div className="stats-container">
@@ -91,6 +102,15 @@ function Dashboard() {
             );
             })}
       </div>
+      <div className="stats-container">
+        {/* Your existing stat cards */}
+      </div>
+
+      <div className="charts-container">
+        <RevenueChart />
+        <SalesChart />
+      </div>
+      <RecentOrders />
     </div>
   );
 }

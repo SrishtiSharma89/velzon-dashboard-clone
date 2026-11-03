@@ -1,4 +1,6 @@
 
+import { useState } from 'react';
+
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -13,6 +15,12 @@ import {
 import './Sidebar.css';
 
 function Sidebar() {
+  const [activeMenu, setActiveMenu] = useState(null);
+
+  const toggleMenu = (menu) => {
+    setActiveMenu(activeMenu === menu ? null : menu);
+  };
+
   return (
     <aside className="sidebar">
 
@@ -25,45 +33,85 @@ function Sidebar() {
         <p className="menu-title">MENU</p>
 
         <ul>
-          <li className="active">
-            <LayoutDashboard size={18} />
-            <span>Dashboard</span>
-            <ChevronDown size={15} />
+
+          {/* Dashboard */}
+          <li>
+            <div
+              className="menu-item active"
+              onClick={() => toggleMenu('dashboard')}
+            >
+              <LayoutDashboard size={18} />
+              <span>Dashboard</span>
+              <ChevronDown size={15} />
+            </div>
+
+            {activeMenu === 'dashboard' && (
+              <ul className="submenu">
+                <li>Analytics</li>
+                <li>CRM</li>
+                <li>Ecommerce Dashboard</li>
+              </ul>
+            )}
+          </li>
+
+          {/* Ecommerce */}
+          <li>
+            <div
+              className="menu-item"
+              onClick={() => toggleMenu('ecommerce')}
+            >
+              <ShoppingCart size={18} />
+              <span>Ecommerce</span>
+              <ChevronDown size={15} />
+            </div>
+
+            {activeMenu === 'ecommerce' && (
+              <ul className="submenu">
+                <li>Products</li>
+                <li>Orders</li>
+                <li>Customers</li>
+              </ul>
+            )}
           </li>
 
           <li>
-            <ShoppingCart size={18} />
-            <span>Ecommerce</span>
-            <ChevronDown size={15} />
+            <div className="menu-item">
+              <Calendar size={18} />
+              <span>Calendar</span>
+            </div>
           </li>
 
           <li>
-            <Calendar size={18} />
-            <span>Calendar</span>
+            <div className="menu-item">
+              <MessageSquare size={18} />
+              <span>Chat</span>
+            </div>
           </li>
 
           <li>
-            <MessageSquare size={18} />
-            <span>Chat</span>
+            <div className="menu-item">
+              <FileText size={18} />
+              <span>Pages</span>
+              <ChevronDown size={15} />
+            </div>
           </li>
 
           <li>
-            <FileText size={18} />
-            <span>Pages</span>
-            <ChevronDown size={15} />
+            <div className="menu-item">
+              <Layers size={18} />
+              <span>Components</span>
+              <ChevronDown size={15} />
+            </div>
           </li>
 
           <li>
-            <Layers size={18} />
-            <span>Components</span>
-            <ChevronDown size={15} />
+            <div className="menu-item">
+              <BarChart3 size={18} />
+              <span>Charts</span>
+              <ChevronDown size={15} />
+            </div>
           </li>
 
-          <li>
-            <BarChart3 size={18} />
-            <span>Charts</span>
-            <ChevronDown size={15} />
-          </li>
         </ul>
 
       </div>

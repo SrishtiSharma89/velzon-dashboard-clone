@@ -41,12 +41,15 @@
   margin: 0;
 }
 
-.sidebar-menu li {
+.sidebar-menu > ul > li {
+  margin-bottom: 5px;
+}
+
+.menu-item {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 15px;
-  margin-bottom: 5px;
   border-radius: 5px;
   cursor: pointer;
   color: #abb9e8;
@@ -54,12 +57,30 @@
   transition: 0.2s;
 }
 
-.sidebar-menu li svg:last-child {
+.menu-item svg:last-child {
   margin-left: auto;
 }
 
-.sidebar-menu li:hover,
-.sidebar-menu li.active {
+.menu-item:hover,
+.menu-item.active {
   background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Submenu */
+.submenu {
+  padding: 5px 0 5px 45px !important;
+  margin-top: 3px !important;
+}
+
+.submenu li {
+  padding: 9px 5px;
+  font-size: 13px;
+  color: #abb9e8;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submenu li:hover {
   color: #ffffff;
 }
