@@ -1,48 +1,45 @@
 
-const orders = [
-  {
-    id: '#VZ1001',
-    customer: 'Alex Smith',
-    product: 'Wireless Headphones',
-    date: '03 Nov 2026',
-    amount: 'Rs. 4,500',
-    status: 'Paid',
-  },
-  {
-    id: '#VZ1002',
-    customer: 'Maria Garcia',
-    product: 'Smart Watch',
-    date: '02 Nov 2026',
-    amount: 'Rs. 8,000',
-    status: 'Pending',
-  },
-  {
-    id: '#VZ1003',
-    customer: 'John Wilson',
-    product: 'Laptop Stand',
-    date: '01 Nov 2026',
-    amount: 'Rs. 2,200',
-    status: 'Paid',
-  },
-  {
-    id: '#VZ1004',
-    customer: 'Sophia Brown',
-    product: 'Bluetooth Speaker',
-    date: '31 Oct 2026',
-    amount: 'Rs. 3,500',
-    status: 'Cancelled',
-  },
-  {
-    id: '#VZ1005',
-    customer: 'David Miller',
-    product: 'Keyboard',
-    date: '30 Oct 2026',
-    amount: 'Rs. 1,800',
-    status: 'Paid',
-  },
-];
+import { useEffect, useState } from 'react';
 
 function RecentOrders() {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/api/dashboard/orders/')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch orders');
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        const recentOrders = [...data]
+          .sort(
+            (a, b) =>
+              new Date(b.order_date) - new Date(a.order_date)
+          )
+          .slice(0, 5);
+
+        setOrders(recentOrders);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error.message);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <p>Loading recent orders...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
+
   return (
     <div className="orders-card">
 
@@ -66,13 +63,36 @@ function RecentOrders() {
           </thead>
 
           <tbody>
+            {console.log("Orders received by React:", orders)}
             {orders.map((order) => (
               <tr key={order.id}>
-                <td>{order.id}</td>
-                <td>{order.customer}</td>
-                <td>{order.product}</td>
-                <td>{order.date}</td>
-                <td>{order.amount}</td>
+                <td>#VZ{String(order.id).padStart(4, '0')}</td>
+
+                <td>{order.customer_name}</td>
+
+                <td className="product-cell">
+                  {order.items.length > 0
+                    ? order.items
+                        .map((item) => item.product_name)
+                        .join(', ')
+                    : 'No items'}
+                </td>
+
+                <td>
+                  {new Date(order.order_date).toLocaleDateString(
+                    'en-GB',
+                    {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                    }
+                  )}
+                </td>
+
+                <td>
+                  Rs. {Number(order.total_amount).toLocaleString('en-IN')}
+                </td>
+
                 <td>
                   <span className={`status ${order.status.toLowerCase()}`}>
                     {order.status}

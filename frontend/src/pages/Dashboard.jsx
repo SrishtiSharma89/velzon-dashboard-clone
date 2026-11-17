@@ -44,7 +44,7 @@ function Dashboard() {
 
   const cards = [
     {
-        title: 'Total Users',
+        title: 'Total Customers',
         value: stats.total_users,
         icon: Users,
         color: 'blue',
@@ -101,9 +101,6 @@ function Dashboard() {
                 </div>
             );
             })}
-      </div>
-      <div className="stats-container">
-        {/* Your existing stat cards */}
       </div>
 
       <div className="charts-container">

@@ -236,6 +236,48 @@
   background: #f8f9fa;
 }
 
+.orders-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 14px;
+  overflow-wrap: break-word;
+}
+
+.orders-table th:nth-child(1) {
+  width: 10%;
+}
+
+.orders-table th:nth-child(2) {
+  width: 15%;
+}
+
+.orders-table th:nth-child(3) {
+  width: 25%;
+}
+
+.orders-table th:nth-child(4) {
+  width: 15%;
+}
+
+.orders-table th:nth-child(5) {
+  width: 15%;
+}
+
+.orders-table th:nth-child(6) {
+  width: 20%;
+}
+
+.orders-table .product-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Order Status */
 .status {
   padding: 5px 10px;
@@ -257,4 +299,35 @@
 .status.cancelled {
   background: #fde8e4;
   color: #f06548;
+}
+
+
+/* Mobile responsive table */
+@media (max-width: 600px) {
+  .orders-card {
+    padding: 15px;
+  }
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orders-table {
+    min-width: 850px;
+    width: 850px;
+    table-layout: auto;
+    white-space: nowrap;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 12px;
+  }
+
+  .orders-table .product-cell {
+    white-space: normal;
+    min-width: 180px;
+  }
 }
