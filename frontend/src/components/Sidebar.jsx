@@ -14,7 +14,7 @@ import {
 
 import './Sidebar.css';
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
   const [activeMenu, setActiveMenu] = useState(null);
 
   const toggleMenu = (menu) => {
@@ -22,19 +22,16 @@ function Sidebar() {
   };
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
 
       <div className="sidebar-logo">
         <h2>VELZON</h2>
       </div>
 
       <div className="sidebar-menu">
-
         <p className="menu-title">MENU</p>
 
         <ul>
-
-          {/* Dashboard */}
           <li>
             <div
               className="menu-item active"
@@ -54,7 +51,6 @@ function Sidebar() {
             )}
           </li>
 
-          {/* Ecommerce */}
           <li>
             <div
               className="menu-item"
@@ -111,9 +107,7 @@ function Sidebar() {
               <ChevronDown size={15} />
             </div>
           </li>
-
         </ul>
-
       </div>
     </aside>
   );

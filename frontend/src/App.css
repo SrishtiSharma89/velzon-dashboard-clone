@@ -331,3 +331,64 @@
     min-width: 180px;
   }
 }
+
+/* Mobile responsive table */
+@media (max-width: 600px) {
+  .orders-card {
+    padding: 15px;
+  }
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orders-table {
+    min-width: 850px;
+    width: 850px;
+    table-layout: auto;
+    white-space: nowrap;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 12px;
+  }
+
+  .orders-table .product-cell {
+    white-space: normal;
+    min-width: 180px;
+  }
+}
+
+/* Main content on mobile */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .dashboard-page {
+    padding: 15px;
+  }
+
+  .dashboard-content {
+    padding: 15px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}

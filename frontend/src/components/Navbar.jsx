@@ -1,6 +1,8 @@
 
 import { useState } from 'react';
+
 import {
+  Menu,
   Search,
   Globe,
   Bell,
@@ -12,11 +14,19 @@ import {
 
 import './Navbar.css';
 
-function Navbar() {
+function Navbar({ onMenuClick }) {
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   return (
     <header className="navbar">
+
+      <button
+        className="mobile-menu-button"
+        onClick={onMenuClick}
+        aria-label="Toggle sidebar"
+      >
+        <Menu size={22} />
+      </button>
 
       <div className="navbar-search">
         <Search size={18} />
@@ -35,7 +45,9 @@ function Navbar() {
             className="navbar-icon notification-button"
             onClick={() =>
               setActiveDropdown(
-                activeDropdown === 'notifications' ? null : 'notifications'
+                activeDropdown === 'notifications'
+                  ? null
+                  : 'notifications'
               )
             }
           >
@@ -57,7 +69,9 @@ function Navbar() {
             className="navbar-profile"
             onClick={() =>
               setActiveDropdown(
-                activeDropdown === 'profile' ? null : 'profile'
+                activeDropdown === 'profile'
+                  ? null
+                  : 'profile'
               )
             }
           >
