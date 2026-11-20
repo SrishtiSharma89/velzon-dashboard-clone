@@ -9,6 +9,7 @@ import './App.css';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     document.body.style.overflow = sidebarOpen ? 'hidden' : '';
@@ -41,9 +42,13 @@ function App() {
       )}
 
       <div className="main-content">
-        <Navbar onMenuClick={toggleSidebar} />
+        <Navbar
+          onMenuClick={toggleSidebar}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
 
-        <Dashboard />
+        <Dashboard searchQuery={searchQuery} />
       </div>
     </div>
   );
