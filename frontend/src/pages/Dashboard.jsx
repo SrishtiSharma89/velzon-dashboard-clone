@@ -71,6 +71,52 @@ function Dashboard() {
     { country: 'Nepal', sessions: 30 }
   ];
 
+  const referralData = [
+    { name: 'www.google.com', percentage: 24.58 },
+    { name: 'www.youtube.com', percentage: 17.51 },
+    { name: 'www.meta.com', percentage: 23.05 },
+    { name: 'www.medium.com', percentage: 12.22 },
+    { name: 'Other', percentage: 17.58 }
+  ];
+
+  const topPagesData = [
+    {
+      page: '/themesbrand/skote-25867',
+      active: 99,
+      users: '25.3%'
+    },
+    {
+      page: '/dashonic/chat-24518',
+      active: 86,
+      users: '22.7%'
+    },
+    {
+      page: '/skote/timeline-27391',
+      active: 64,
+      users: '18.7%'
+    },
+    {
+      page: '/themesbrand/minia-26441',
+      active: 53,
+      users: '14.2%'
+    },
+    {
+      page: '/dashon/dashboard-29873',
+      active: 33,
+      users: '12.6%'
+    },
+    {
+      page: '/doot/chats-29964',
+      active: 20,
+      users: '10.9%'
+    },
+    {
+      page: '/steex/pages-29739',
+      active: 10,
+      users: '07.3%'
+    }
+  ];
+
   return (
     <div className="dashboard-page">
 
