@@ -10,8 +10,88 @@ import {
   Smartphone,
   Tablet
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
-function Dashboard() {
+function Dashboard({ searchQuery }) {
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [selectedPeriod, setSelectedPeriod] = useState('Today');
+  const [showAllReferrals, setShowAllReferrals] = useState(false);
+
+  const topPagesData = {
+    Today: [
+      { page: '/themesbrand/skote-25867', active: 99, users: '25.3%' },
+      { page: '/dashonic/chat-24518', active: 86, users: '22.7%' },
+      { page: '/skote/timeline-27391', active: 64, users: '18.7%' },
+      { page: '/themesbrand/minia-26441', active: 53, users: '14.2%' },
+      { page: '/dashon/dashboard-29873', active: 33, users: '12.6%' },
+      { page: '/doot/chats-29964', active: 20, users: '10.9%' },
+      { page: '/steex/pages-29739', active: 10, users: '07.3%' }
+    ],
+
+    'Last Week': [
+      { page: '/themesbrand/skote-25867', active: 420, users: '28.3%' },
+      { page: '/dashonic/chat-24518', active: 350, users: '24.7%' },
+      { page: '/skote/timeline-27391', active: 290, users: '19.7%' },
+      { page: '/themesbrand/minia-26441', active: 210, users: '15.2%' },
+      { page: '/dashon/dashboard-29873', active: 150, users: '12.1%' }
+    ],
+
+    'Last Month': [
+      { page: '/themesbrand/skote-25867', active: 1850, users: '30.3%' },
+      { page: '/dashonic/chat-24518', active: 1420, users: '25.7%' },
+      { page: '/skote/timeline-27391', active: 980, users: '18.7%' },
+      { page: '/themesbrand/minia-26441', active: 750, users: '14.2%' },
+      { page: '/dashon/dashboard-29873', active: 530, users: '11.1%' }
+    ],
+
+    'Current Year': [
+      { page: '/themesbrand/skote-25867', active: 12500, users: '32.3%' },
+      { page: '/dashonic/chat-24518', active: 9800, users: '26.7%' },
+      { page: '/skote/timeline-27391', active: 7200, users: '19.7%' },
+      { page: '/themesbrand/minia-26441', active: 5100, users: '13.2%' },
+      { page: '/dashon/dashboard-29873', active: 3800, users: '08.1%' }
+    ]
+  };
+
+  const exportReferrals = () => {
+    const headers = ['Referral Source', 'Percentage'];
+
+    // const referralData = [
+    //   // referral objects
+    // ];
+
+    const rows = referralData.map((item) => [
+      item.name,
+      item.percentage
+    ]);
+
+    const csvContent = [
+      headers.join(','),
+      ...rows.map((row) => row.join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], {
+      type: 'text/csv;charset=utf-8;'
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'top-referrals.csv';
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  };
+
   const analyticsCards = [
     {
       title: 'Users',
@@ -72,49 +152,14 @@ function Dashboard() {
   ];
 
   const referralData = [
-    { name: 'www.google.com', percentage: 24.58 },
-    { name: 'www.youtube.com', percentage: 17.51 },
-    { name: 'www.meta.com', percentage: 23.05 },
-    { name: 'www.medium.com', percentage: 12.22 },
-    { name: 'Other', percentage: 17.58 }
-  ];
-
-  const topPagesData = [
-    {
-      page: '/themesbrand/skote-25867',
-      active: 99,
-      users: '25.3%'
-    },
-    {
-      page: '/dashonic/chat-24518',
-      active: 86,
-      users: '22.7%'
-    },
-    {
-      page: '/skote/timeline-27391',
-      active: 64,
-      users: '18.7%'
-    },
-    {
-      page: '/themesbrand/minia-26441',
-      active: 53,
-      users: '14.2%'
-    },
-    {
-      page: '/dashon/dashboard-29873',
-      active: 33,
-      users: '12.6%'
-    },
-    {
-      page: '/doot/chats-29964',
-      active: 20,
-      users: '10.9%'
-    },
-    {
-      page: '/steex/pages-29739',
-      active: 10,
-      users: '07.3%'
-    }
+    { name: 'www.google.com', percentage: '24.58%' },
+    { name: 'www.youtube.com', percentage: '17.51%' },
+    { name: 'www.meta.com', percentage: '23.05%' },
+    { name: 'www.medium.com', percentage: '12.22%' },
+    { name: 'Other', percentage: '17.58%' },
+    { name: 'www.linkedin.com', percentage: '9.45%' },
+    { name: 'www.reddit.com', percentage: '7.82%' },
+    { name: 'www.github.com', percentage: '5.64%' }
   ];
 
   return (
@@ -352,7 +397,11 @@ function Dashboard() {
         <div className="section-header">
           <h3>Top Referrals Pages</h3>
 
-          <button type="button" className="export-button">
+          <button
+            type="button"
+            className="export-button"
+            onClick={exportReferrals}
+          >
             Export Report
           </button>
         </div>
@@ -371,27 +420,37 @@ function Dashboard() {
             { name: 'www.youtube.com', percentage: '17.51%' },
             { name: 'www.meta.com', percentage: '23.05%' },
             { name: 'www.medium.com', percentage: '12.22%' },
-            { name: 'Other', percentage: '17.58%' }
-          ].map((item) => (
-            <div className="referral-item" key={item.name}>
-              <div className="referral-info">
-                <span>{item.name}</span>
-                <strong>{item.percentage}</strong>
-              </div>
+            { name: 'Other', percentage: '17.58%' },
+            { name: 'www.linkedin.com', percentage: '9.45%' },
+            { name: 'www.reddit.com', percentage: '7.82%' },
+            { name: 'www.github.com', percentage: '5.64%' }
+          ]
+            .slice(0, showAllReferrals ? 8 : 5)
+            .map((item) => (
+              <div className="referral-item" key={item.name}>
+                <div className="referral-info">
+                  <span>{item.name}</span>
+                  <strong>{item.percentage}</strong>
+                </div>
 
-              <div className="country-progress">
-                <div
-                  className="country-progress-fill"
-                  style={{ width: item.percentage }}
-                ></div>
+                <div className="country-progress">
+                  <div
+                    className="country-progress-fill"
+                    style={{ width: item.percentage }}
+                  ></div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
 
-        <button type="button" className="show-all-button">
-          Show All
+        <button
+          type="button"
+          className="show-all-button"
+          onClick={() => setShowAllReferrals(!showAllReferrals)}
+        >
+          {showAllReferrals ? 'Show Less' : 'Show All'}
         </button>
+
       </div>
 
       {/* Top Pages */}
@@ -399,7 +458,11 @@ function Dashboard() {
         <div className="section-header">
           <h3>Top Pages</h3>
 
-          <select className="period-select" defaultValue="Today">
+          <select
+            className="period-select"
+            value={selectedPeriod} //value={selectedPeriod} displays the currently selected period.
+            onChange={(e) => setSelectedPeriod(e.target.value)} //onChange updates the state whenever you select a different period.
+          >
             <option>Today</option>
             <option>Last Week</option>
             <option>Last Month</option>
@@ -418,15 +481,7 @@ function Dashboard() {
             </thead>
 
             <tbody>
-              {[
-                { page: '/themesbrand/skote-25867', active: 99, users: '25.3%' },
-                { page: '/dashonic/chat-24518', active: 86, users: '22.7%' },
-                { page: '/skote/timeline-27391', active: 64, users: '18.7%' },
-                { page: '/themesbrand/minia-26441', active: 53, users: '14.2%' },
-                { page: '/dashon/dashboard-29873', active: 33, users: '12.6%' },
-                { page: '/doot/chats-29964', active: 20, users: '10.9%' },
-                { page: '/steex/pages-29739', active: 10, users: '07.3%' }
-              ].map((item) => (
+              {topPagesData[selectedPeriod].map((item) => (
                 <tr key={item.page}>
                   <td>{item.page}</td>
                   <td>{item.active}</td>
