@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Customer, Product, Order, OrderItem
+from .models import Customer, Product, Order, OrderItem, PageVisit
 
 class ProductSerializer(serializers.ModelSerializer): #serializers.ModelSerializer: Creates a serializer based on an existing Django model.
 
@@ -43,3 +43,8 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = '__all__'
 
+class PageVisitSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PageVisit
+        fields = ['id', 'page', 'referrer', 'device_type', 'visited_at']
+        read_only_fields = ['id', 'visited_at']

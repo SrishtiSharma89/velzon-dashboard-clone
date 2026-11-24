@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
+import trackPageVisit from './utils/trackPageVisit';
 
 import './App.css';
 
@@ -18,6 +19,10 @@ function App() {
       document.body.style.overflow = '';
     };
   }, [sidebarOpen]);
+
+  useEffect(() => {
+    trackPageVisit();
+  }, []);
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);

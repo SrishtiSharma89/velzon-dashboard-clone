@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Product, Customer, Order, OrderItem
+from .models import Product, Customer, Order, OrderItem, PageVisit
 
 
 # Product Admin
@@ -34,3 +34,11 @@ class OrderAdmin(admin.ModelAdmin):
     search_fields = ('customer__name', 'customer__email')
     ordering = ('-order_date',)
     inlines = [OrderItemInline]
+
+# Page Visit Admin
+@admin.register(PageVisit)
+class PageVisitAdmin(admin.ModelAdmin):
+    list_display = ('id', 'page', 'referrer', 'device_type', 'visited_at')
+    list_filter = ('device_type', 'visited_at')
+    search_fields = ('page', 'referrer')
+    ordering = ('-visited_at',)

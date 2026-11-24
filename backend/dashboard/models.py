@@ -71,3 +71,19 @@ class OrderItem(models.Model):
 
     def __str__(self):
         return f"{self.product.name} x {self.quantity}"
+
+class PageVisit(models.Model):
+
+    page = models.CharField(max_length=255)
+
+    referrer = models.CharField(
+        max_length=255,
+        blank=True
+    )
+
+    device_type = models.CharField(max_length=50)
+
+    visited_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.page} - {self.device_type}"

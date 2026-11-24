@@ -415,16 +415,7 @@ function Dashboard({ searchQuery }) {
         </div>
 
         <div className="referrals-list">
-          {[
-            { name: 'www.google.com', percentage: '24.58%' },
-            { name: 'www.youtube.com', percentage: '17.51%' },
-            { name: 'www.meta.com', percentage: '23.05%' },
-            { name: 'www.medium.com', percentage: '12.22%' },
-            { name: 'Other', percentage: '17.58%' },
-            { name: 'www.linkedin.com', percentage: '9.45%' },
-            { name: 'www.reddit.com', percentage: '7.82%' },
-            { name: 'www.github.com', percentage: '5.64%' }
-          ]
+          {referralData
             .slice(0, showAllReferrals ? 8 : 5)
             .map((item) => (
               <div className="referral-item" key={item.name}>
