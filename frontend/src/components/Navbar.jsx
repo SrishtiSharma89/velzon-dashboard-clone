@@ -1,8 +1,6 @@
-
 import { useState } from 'react';
-
+import { useNavigate } from 'react-router';
 import {
-  Menu,
   Search,
   Globe,
   Bell,
@@ -15,9 +13,10 @@ import {
 
 import './Navbar.css';
 
-function Navbar({ onMenuClick, searchQuery, onSearchChange }) {
+function Navbar({searchQuery, onSearchChange }) {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [activePanel, setActivePanel] = useState(null);
+  const navigate = useNavigate();
 
   const closePanel = () => {
     setActivePanel(null);
@@ -25,20 +24,12 @@ function Navbar({ onMenuClick, searchQuery, onSearchChange }) {
   };
 
   const handleLogout = () => {
-    alert('Dashboard logout is not available because login authentication has not been implemented yet.');
     setActiveDropdown(null);
+    navigate('/auth-logout-basic');
   };
 
   return (
     <header className="navbar">
-
-      <button
-        className="mobile-menu-button"
-        onClick={onMenuClick}
-        aria-label="Toggle sidebar"
-      >
-        <Menu size={22} />
-      </button>
 
       <div className="navbar-search">
         <Search size={18} />

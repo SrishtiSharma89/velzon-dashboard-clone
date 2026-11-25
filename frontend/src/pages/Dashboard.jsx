@@ -57,10 +57,6 @@ function Dashboard({ searchQuery }) {
   const exportReferrals = () => {
     const headers = ['Referral Source', 'Percentage'];
 
-    // const referralData = [
-    //   // referral objects
-    // ];
-
     const rows = referralData.map((item) => [
       item.name,
       item.percentage

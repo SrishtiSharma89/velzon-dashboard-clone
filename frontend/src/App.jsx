@@ -1,54 +1,31 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { Routes, Route } from 'react-router';
 
-import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
+import Logout from './pages/Logout';
 import trackPageVisit from './utils/trackPageVisit';
 
 import './App.css';
 
-function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+function DashboardLayout() {
   const [searchQuery, setSearchQuery] = useState('');
+  const hasTrackedVisit = useRef(false);
 
   useEffect(() => {
-    document.body.style.overflow = sidebarOpen ? 'hidden' : '';
+    if (hasTrackedVisit.current) {
+      return;
+    }
 
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [sidebarOpen]);
-
-  useEffect(() => {
+    hasTrackedVisit.current = true;
     trackPageVisit();
   }, []);
 
-  const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
-
-  const closeSidebar = () => {
-    setSidebarOpen(false);
-  };
-
   return (
     <div className="dashboard-layout">
-      <Sidebar
-        isOpen={sidebarOpen}
-        onClose={closeSidebar}
-      />
-
-      {sidebarOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={closeSidebar}
-        />
-      )}
-
       <div className="main-content">
         <Navbar
-          onMenuClick={toggleSidebar}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
         />
@@ -56,6 +33,15 @@ function App() {
         <Dashboard searchQuery={searchQuery} />
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<DashboardLayout />} />
+      <Route path="/auth-logout-basic" element={<Logout />} />
+    </Routes>
   );
 }
 
