@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
@@ -8,15 +9,23 @@ import {
   User,
   Settings,
   LogOut,
-  X
+  X,
+  Moon,
+  Sun
 } from 'lucide-react';
 
 import './Navbar.css';
 
-function Navbar({searchQuery, onSearchChange }) {
+function Navbar({
+  searchQuery,
+  onSearchChange,
+  theme,
+  onThemeChange
+}) {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [activePanel, setActivePanel] = useState(null);
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
 
   const closePanel = () => {
     setActivePanel(null);
@@ -43,8 +52,63 @@ function Navbar({searchQuery, onSearchChange }) {
 
       <div className="navbar-right">
 
-        <button className="navbar-icon" aria-label="Language">
-          <Globe size={19} />
+                
+        {/* Language Selector */}
+        <div className="dropdown-container">
+          <button
+            type="button"
+            className="navbar-icon"
+            aria-label="Language"
+            title="Select Language"
+            onClick={() =>
+              setActiveDropdown(
+                activeDropdown === 'language' ? null : 'language'
+              )
+            }
+          >
+            <Globe size={19} />
+          </button>
+
+          {activeDropdown === 'language' && (
+            <div className="navbar-dropdown language-dropdown">
+              <h4>Choose Language</h4>
+
+              {[
+                { code: 'en', name: 'English', flag: 'gb' },
+                { code: 'es', name: 'Spanish', flag: 'es' },
+                { code: 'de', name: 'German', flag: 'de' },
+                { code: 'it', name: 'Italian', flag: 'it' },
+                { code: 'ru', name: 'Russian', flag: 'ru' },
+              ].map((language) => (
+                <button
+                  key={language.code}
+                  type="button"
+                  className="dropdown-item"
+                  onClick={() => {
+                    i18n.changeLanguage(language.code);
+                    setActiveDropdown(null);
+                  }}
+                >
+                  <span className={`fi fi-${language.flag}`}></span>
+                  {language.name}
+                  {i18n.language === language.code ? ' ✓' : ''}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+
+        <button
+          type="button"
+          className="navbar-icon"
+          aria-label="Toggle theme"
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={() =>
+            onThemeChange(theme === 'dark' ? 'light' : 'dark')
+          }
+        >
+          {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
         </button>
 
         {/* Notifications */}
@@ -160,12 +224,42 @@ function Navbar({searchQuery, onSearchChange }) {
                 <p>Dashboard Administrator</p>
               </div>
             ) : (
-              <div className="profile-panel-content settings-content">
-                <p><strong>Dashboard Settings</strong></p>
-                <p>Appearance: Default</p>
-                <p>Dashboard version: 1.0</p>
-                <p>More settings can be added later.</p>
-              </div>
+              
+                <div className="profile-panel-content settings-content">
+
+                  <p><strong>Dashboard Settings</strong></p>
+
+                  <div className="theme-setting">
+                    <div>
+                      <strong>Appearance</strong>
+                      <p>Choose your preferred theme</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="theme-toggle-button"
+                      onClick={() =>
+                        onThemeChange(theme === 'dark' ? 'light' : 'dark')
+                      }
+                    >
+                      {theme === 'dark' ? (
+                        <>
+                          <Sun size={17} />
+                          Light Mode
+                        </>
+                      ) : (
+                        <>
+                          <Moon size={17} />
+                          Dark Mode
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <p>Dashboard version: 1.0</p>
+
+                </div>
+
             )}
 
           </div>

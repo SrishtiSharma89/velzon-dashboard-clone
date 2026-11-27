@@ -337,3 +337,121 @@
   text-align: left;
   line-height: 1.8;
 }
+
+/* =========================
+   DARK MODE - NAVBAR
+========================= */
+
+:root[data-theme="dark"] .navbar {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .navbar-search {
+  background-color: var(--table-header-bg);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .navbar-search input {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .navbar-search input::placeholder {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .navbar-icon {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .navbar-icon:hover {
+  color: #a6b0cf;
+}
+
+:root[data-theme="dark"] .navbar-profile {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .navbar-profile p {
+  color: var(--text-secondary);
+}
+
+/* Dropdowns */
+:root[data-theme="dark"] .navbar-dropdown {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .navbar-dropdown p,
+:root[data-theme="dark"] .dropdown-item {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .navbar-dropdown p:hover,
+:root[data-theme="dark"] .dropdown-item:hover {
+  color: var(--text-primary);
+  background-color: var(--hover-bg);
+}
+
+/* Profile panels */
+:root[data-theme="dark"] .profile-panel {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .profile-panel-header {
+  border-bottom-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .profile-panel-header h3,
+:root[data-theme="dark"] .profile-panel-content h3 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .profile-panel-content {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .profile-panel-header button {
+  color: var(--text-secondary);
+}
+
+/* Theme toggle button */
+.theme-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #405189;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.theme-toggle-button:hover {
+  opacity: 0.9;
+}
+
+:root[data-theme="dark"] .theme-setting p {
+  color: var(--text-secondary);
+}
+
+.language-dropdown {
+  width: 190px;
+}
+
+.language-dropdown .dropdown-item {
+  gap: 12px;
+}
+
+.language-dropdown .fi {
+  width: 20px;
+  height: 15px;
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}

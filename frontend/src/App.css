@@ -1714,3 +1714,101 @@
     min-width: 500px;
   }
 }
+
+
+/* =========================
+   THEME COLORS
+========================= */
+
+:root {
+  --page-bg: #f3f3f9;
+  --card-bg: #ffffff;
+  --text-primary: #343a40;
+  --text-secondary: #878a99;
+  --border-color: #eeeeee;
+  --table-header-bg: #f3f3f9;
+  --hover-bg: #f8f9fa;
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #212529;
+  --card-bg: #2a3042;
+  --text-primary: #e9ecef;
+  --text-secondary: #a6b0cf;
+  --border-color: #32394e;
+  --table-header-bg: #32394e;
+  --hover-bg: #32394e;
+}
+
+/* =========================
+   DARK MODE STYLES
+========================= */
+
+:root[data-theme="dark"] .main-content {
+  background-color: var(--page-bg);
+}
+
+:root[data-theme="dark"] .dashboard-page {
+  color: var(--text-primary);
+}
+
+/* Dashboard headings */
+:root[data-theme="dark"] .dashboard-page h1,
+:root[data-theme="dark"] .dashboard-page h2,
+:root[data-theme="dark"] .dashboard-page h3,
+:root[data-theme="dark"] .dashboard-page h4 {
+  color: var(--text-primary);
+}
+
+/* Dashboard cards */
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .orders-card,
+:root[data-theme="dark"] .live-users-card,
+:root[data-theme="dark"] .country-sessions-card,
+:root[data-theme="dark"] .audiences-metrics-card,
+:root[data-theme="dark"] .audience-country-card,
+:root[data-theme="dark"] .device-users-card,
+:root[data-theme="dark"] .referrals-card,
+:root[data-theme="dark"] .top-pages-card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+/* Secondary text */
+:root[data-theme="dark"] .dashboard-page p,
+:root[data-theme="dark"] .dashboard-page label {
+  color: var(--text-secondary);
+}
+
+/* Tables */
+:root[data-theme="dark"] .orders-table th,
+:root[data-theme="dark"] .analytics-table th {
+  background-color: var(--table-header-bg);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .orders-table td,
+:root[data-theme="dark"] .analytics-table td {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .orders-table tbody tr:hover,
+:root[data-theme="dark"] .analytics-table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Borders and separators */
+:root[data-theme="dark"] .audience-metric,
+:root[data-theme="dark"] .device-item {
+  border-color: var(--border-color);
+}
+
+/* Form controls */
+:root[data-theme="dark"] .dashboard-page input,
+:root[data-theme="dark"] .dashboard-page select {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}

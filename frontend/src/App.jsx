@@ -11,6 +11,9 @@ import './App.css';
 
 function DashboardLayout() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('dashboard-theme') || 'light';
+  });
   const hasTrackedVisit = useRef(false);
 
   useEffect(() => {
@@ -22,12 +25,19 @@ function DashboardLayout() {
     trackPageVisit();
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+
+    localStorage.setItem('dashboard-theme', theme);
+  }, [theme]);
+
   return (
     <div className="dashboard-layout">
       <div className="main-content">
         <Navbar
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
+          onSearchChange={setSearchQuery}theme={theme}
+          onThemeChange={setTheme}
         />
 
         <Dashboard searchQuery={searchQuery} />
