@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import {
   Search,
@@ -26,6 +26,19 @@ function Navbar({
   const [activePanel, setActivePanel] = useState(null);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (!event.target.closest('.dropdown-container')) {
+      setActiveDropdown(null);
+    }
+  };
+
+  document.addEventListener('mousedown', handleClickOutside);
+
+  return () => {
+    document.removeEventListener('mousedown', handleClickOutside);
+  };
+}, []);
 
   const closePanel = () => {
     setActivePanel(null);
@@ -44,7 +57,7 @@ function Navbar({
         <Search size={18} />
         <input
           type="text"
-          placeholder="Search orders..."
+          placeholder={t('search')}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
         />
@@ -71,7 +84,7 @@ function Navbar({
 
           {activeDropdown === 'language' && (
             <div className="navbar-dropdown language-dropdown">
-              <h4>Choose Language</h4>
+              <h4>{t('chooseLanguage')}</h4>
 
               {[
                 { code: 'en', name: 'English', flag: 'gb' },
@@ -115,7 +128,7 @@ function Navbar({
         <div className="dropdown-container">
           <button
             className="navbar-icon notification-button"
-            aria-label="Notifications"
+            aria-label={t('notifications')}
             onClick={() =>
               setActiveDropdown(
                 activeDropdown === 'notifications' ? null : 'notifications'
@@ -128,8 +141,8 @@ function Navbar({
 
           {activeDropdown === 'notifications' && (
             <div className="navbar-dropdown">
-              <h4>Notifications</h4>
-              <p>You have 3 new notifications.</p>
+              <h4>{t('notifications')}</h4>
+              <p>{t('new_notifications')}</p>
             </div>
           )}
         </div>
@@ -151,7 +164,7 @@ function Navbar({
 
             <div>
               <h4>SRISHTI SHARMA</h4>
-              <p>Founder</p>
+              <p>	{t('founder')}</p>
             </div>
 
             <ChevronDown size={15} />
@@ -168,7 +181,7 @@ function Navbar({
                 }}
               >
                 <User size={16} />
-                My Account
+                {t('myAccount')}
               </button>
 
               <button
@@ -179,7 +192,7 @@ function Navbar({
                 }}
               >
                 <Settings size={16} />
-                Settings
+                {t('settings')}
               </button>
 
               <button
@@ -187,7 +200,7 @@ function Navbar({
                 onClick={handleLogout}
               >
                 <LogOut size={16} />
-                Logout
+                {t('logout')}
               </button>
 
             </div>
@@ -205,7 +218,7 @@ function Navbar({
           >
             <div className="profile-panel-header">
               <h3>
-                {activePanel === 'account' ? 'My Account' : 'Settings'}
+                {activePanel === 'account' ? t('myAccount') : t('settings')}
               </h3>
 
               <button onClick={closePanel} aria-label="Close panel">
@@ -220,43 +233,23 @@ function Navbar({
                   alt="Profile"
                 />
                 <h3>SRISHTI SHARMA</h3>
-                <p>Founder</p>
-                <p>Dashboard Administrator</p>
+                <p>{t('founder')}</p>
+                <p>{t('dashboardAdministrator')}</p>
               </div>
             ) : (
               
                 <div className="profile-panel-content settings-content">
 
-                  <p><strong>Dashboard Settings</strong></p>
+                  <p><strong>{t('dashboardSettings')}</strong></p>
 
                   <div className="theme-setting">
                     <div>
-                      <strong>Appearance</strong>
-                      <p>Choose your preferred theme</p>
+                      <strong>{t('appearance')}</strong>
+                      <p>{t('choose_theme')}</p>
                     </div>
-
-                    <button
-                      type="button"
-                      className="theme-toggle-button"
-                      onClick={() =>
-                        onThemeChange(theme === 'dark' ? 'light' : 'dark')
-                      }
-                    >
-                      {theme === 'dark' ? (
-                        <>
-                          <Sun size={17} />
-                          Light Mode
-                        </>
-                      ) : (
-                        <>
-                          <Moon size={17} />
-                          Dark Mode
-                        </>
-                      )}
-                    </button>
                   </div>
 
-                  <p>Dashboard version: 1.0</p>
+                  <p>	{t('dashboardVersion')}: 1.0</p>
 
                 </div>
 

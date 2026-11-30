@@ -14,9 +14,53 @@ import { useEffect, useState } from 'react';
 
 function Dashboard({ searchQuery }) {
   const [stats, setStats] = useState(null);
+  const [pageVisits, setPageVisits] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [audiencePeriod, setAudiencePeriod] = useState('ALL');
+  const [audienceCountryPeriod, setAudienceCountryPeriod] = useState('Current Week');
+  const [devicePeriod, setDevicePeriod] = useState('Current Week');
+
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/api/dashboard/stats/')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch dashboard statistics');
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        console.log('Dashboard Stats:', data);
+        setStats(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error('Error fetching dashboard stats:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/api/dashboard/page-visits/')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch page visits');
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        console.log('Page Visits:', data);
+        setPageVisits(data);
+      })
+      .catch((error) => {
+        console.error('Error fetching page visits:', error);
+      });
+  }, []);
+
   const [selectedPeriod, setSelectedPeriod] = useState('Today');
   const [showAllReferrals, setShowAllReferrals] = useState(false);
+  const [countryPeriod, setCountryPeriod] = useState('ALL');
 
   const topPagesData = {
     Today: [
@@ -253,9 +297,26 @@ function Dashboard({ searchQuery }) {
           <h3>Sessions by Countries</h3>
 
           <div className="country-filters">
-            <button className="active">ALL</button>
-            <button>1M</button>
-            <button>6M</button>
+            <button
+              className={countryPeriod === 'ALL' ? 'active' : ''}
+              onClick={() => setCountryPeriod('ALL')}
+            >
+              ALL
+            </button>
+
+            <button
+              className={countryPeriod === '1M' ? 'active' : ''}
+              onClick={() => setCountryPeriod('1M')}
+            >
+              1M
+            </button>
+
+            <button
+              className={countryPeriod === '6M' ? 'active' : ''}
+              onClick={() => setCountryPeriod('6M')}
+            >
+              6M
+            </button>
           </div>
         </div>
 
@@ -284,10 +345,33 @@ function Dashboard({ searchQuery }) {
           <h3>Audiences Metrics</h3>
 
           <div className="country-filters">
-            <button className="active">ALL</button>
-            <button>1M</button>
-            <button>6M</button>
-            <button>1Y</button>
+            <button
+              className={audiencePeriod === 'ALL' ? 'active' : ''}
+              onClick={() => setAudiencePeriod('ALL')}
+            >
+              ALL
+            </button>
+
+            <button
+              className={audiencePeriod === '1M' ? 'active' : ''}
+              onClick={() => setAudiencePeriod('1M')}
+            >
+              1M
+            </button>
+
+            <button
+              className={audiencePeriod === '6M' ? 'active' : ''}
+              onClick={() => setAudiencePeriod('6M')}
+            >
+              6M
+            </button>
+
+            <button
+              className={audiencePeriod === '1Y' ? 'active' : ''}
+              onClick={() => setAudiencePeriod('1Y')}
+            >
+              1Y
+            </button>
           </div>
         </div>
 
@@ -316,7 +400,11 @@ function Dashboard({ searchQuery }) {
         <div className="section-header">
           <h3>Audiences Sessions by Country</h3>
 
-          <select className="period-select" defaultValue="Current Week">
+          <select
+            className="period-select"
+            value={audienceCountryPeriod}
+            onChange={(e) => setAudienceCountryPeriod(e.target.value)}
+          >
             <option>Today</option>
             <option>Last Week</option>
             <option>Last Month</option>
@@ -349,7 +437,11 @@ function Dashboard({ searchQuery }) {
         <div className="section-header">
           <h3>Users by Device</h3>
 
-          <select className="period-select" defaultValue="Current Week">
+          <select
+            className="period-select"
+            value={devicePeriod}
+            onChange={(e) => setDevicePeriod(e.target.value)}
+          >
             <option>Today</option>
             <option>Last Week</option>
             <option>Last Month</option>

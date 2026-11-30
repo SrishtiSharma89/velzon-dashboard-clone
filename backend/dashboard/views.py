@@ -56,11 +56,27 @@ def dashboard_stats(request):
     else:
         growth = 0
 
+    # Page visit statistics
+    total_visits = PageVisit.objects.count()
+
+    today_visits = PageVisit.objects.filter(
+        visited_at__date=today
+    ).count()
+
+    monthly_visits = PageVisit.objects.filter(
+        visited_at__year=today.year,
+        visited_at__month=today.month
+    ).count()
+
+    
     data = {
         "total_users": total_users,
         "total_orders": total_orders,
         "total_revenue": float(total_revenue),
         "growth": round(float(growth), 2),
+        "total_visits": total_visits,
+        "today_visits": today_visits,
+        "monthly_visits": monthly_visits,
     }
 
     return Response(data)

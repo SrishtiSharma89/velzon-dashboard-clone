@@ -14,6 +14,10 @@ const resources = {
       dashboardSettings: 'Dashboard Settings',
       appearance: 'Appearance',
       dashboardVersion: 'Dashboard version',
+      chooseLanguage: 'Choose Language',
+      new_notifications: 'You have 3 new notifications.',
+      choose_theme: 'Choose your preferred theme',
+      dashboardAdministrator: 'Dashboard Administrator'
     },
   },
 
@@ -28,6 +32,10 @@ const resources = {
       dashboardSettings: 'Configuración del panel',
       appearance: 'Apariencia',
       dashboardVersion: 'Versión del panel',
+      chooseLanguage: 'Elegir idioma',
+      new_notifications: 'Tienes 3 nuevas notificaciones.',
+      choose_theme: 'Elige tu tema preferido',
+      dashboardAdministrator: 'Administrador del panel'
     },
   },
 
@@ -42,6 +50,10 @@ const resources = {
       dashboardSettings: 'Dashboard-Einstellungen',
       appearance: 'Darstellung',
       dashboardVersion: 'Dashboard-Version',
+      chooseLanguage: 'Sprache wählen',
+      new_notifications: 'Sie haben 3 neue Benachrichtigungen.',
+      choose_theme: 'Wählen Sie Ihr bevorzugtes Thema',
+      dashboardAdministrator: 'Dashboard-Administrator'
     },
   },
 
@@ -56,6 +68,10 @@ const resources = {
       dashboardSettings: 'Impostazioni dashboard',
       appearance: 'Aspetto',
       dashboardVersion: 'Versione dashboard',
+      chooseLanguage: 'Scegli la lingua',
+      new_notifications: 'Hai 3 nuove notifiche.',
+      choose_theme: 'Scegli il tema preferito',
+      dashboardAdministrator: 'Amministratore della dashboard'
     },
   },
 
@@ -70,6 +86,10 @@ const resources = {
       dashboardSettings: 'Настройки панели',
       appearance: 'Внешний вид',
       dashboardVersion: 'Версия панели',
+      chooseLanguage: 'Выберите язык',
+      new_notifications: 'У вас 3 новых уведомления.',
+      choose_theme: 'Выберите предпочитаемую тему',
+      dashboardAdministrator: 'Администратор панели'
     },
   },
 };
