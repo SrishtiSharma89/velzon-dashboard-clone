@@ -27,6 +27,7 @@ const trackPageVisit = async () => {
           page,
           referrer,
           device_type: deviceType,
+          country: 'Unknown',
         }),
       }
     );

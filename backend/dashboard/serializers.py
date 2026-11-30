@@ -46,5 +46,12 @@ class OrderSerializer(serializers.ModelSerializer):
 class PageVisitSerializer(serializers.ModelSerializer):
     class Meta:
         model = PageVisit
-        fields = ['id', 'page', 'referrer', 'device_type', 'visited_at']
+        fields = [
+            'id',
+            'page',
+            'referrer',
+            'device_type',
+            'country',
+            'visited_at'
+        ]
         read_only_fields = ['id', 'visited_at']

@@ -62,41 +62,92 @@ function Dashboard({ searchQuery }) {
   const [showAllReferrals, setShowAllReferrals] = useState(false);
   const [countryPeriod, setCountryPeriod] = useState('ALL');
 
-  const topPagesData = {
-    Today: [
-      { page: '/themesbrand/skote-25867', active: 99, users: '25.3%' },
-      { page: '/dashonic/chat-24518', active: 86, users: '22.7%' },
-      { page: '/skote/timeline-27391', active: 64, users: '18.7%' },
-      { page: '/themesbrand/minia-26441', active: 53, users: '14.2%' },
-      { page: '/dashon/dashboard-29873', active: 33, users: '12.6%' },
-      { page: '/doot/chats-29964', active: 20, users: '10.9%' },
-      { page: '/steex/pages-29739', active: 10, users: '07.3%' }
-    ],
+  const topPagesData = (() => {
+    const now = new Date();
+    const startDate = new Date(now);
 
-    'Last Week': [
-      { page: '/themesbrand/skote-25867', active: 420, users: '28.3%' },
-      { page: '/dashonic/chat-24518', active: 350, users: '24.7%' },
-      { page: '/skote/timeline-27391', active: 290, users: '19.7%' },
-      { page: '/themesbrand/minia-26441', active: 210, users: '15.2%' },
-      { page: '/dashon/dashboard-29873', active: 150, users: '12.1%' }
-    ],
+    if (selectedPeriod === 'Today') {
+      startDate.setHours(0, 0, 0, 0);
+    } else if (selectedPeriod === 'Last Week') {
+      startDate.setDate(now.getDate() - 7);
+    } else if (selectedPeriod === 'Last Month') {
+      startDate.setDate(now.getDate() - 30);
+    } else if (selectedPeriod === 'Current Year') {
+      startDate.setMonth(0, 1);
+      startDate.setHours(0, 0, 0, 0);
+    }
 
-    'Last Month': [
-      { page: '/themesbrand/skote-25867', active: 1850, users: '30.3%' },
-      { page: '/dashonic/chat-24518', active: 1420, users: '25.7%' },
-      { page: '/skote/timeline-27391', active: 980, users: '18.7%' },
-      { page: '/themesbrand/minia-26441', active: 750, users: '14.2%' },
-      { page: '/dashon/dashboard-29873', active: 530, users: '11.1%' }
-    ],
+    const filteredVisits = pageVisits.filter((visit) => {
+      return new Date(visit.visited_at) >= startDate;
+    });
 
-    'Current Year': [
-      { page: '/themesbrand/skote-25867', active: 12500, users: '32.3%' },
-      { page: '/dashonic/chat-24518', active: 9800, users: '26.7%' },
-      { page: '/skote/timeline-27391', active: 7200, users: '19.7%' },
-      { page: '/themesbrand/minia-26441', active: 5100, users: '13.2%' },
-      { page: '/dashon/dashboard-29873', active: 3800, users: '08.1%' }
-    ]
-  };
+    const pageCounts = filteredVisits.reduce((acc, visit) => {
+      acc[visit.page] = (acc[visit.page] || 0) + 1;
+      return acc;
+    }, {});
+
+    const totalVisits = filteredVisits.length;
+
+    return Object.entries(pageCounts)
+      .map(([page, count]) => ({
+        page,
+        active: count,
+        users: totalVisits
+          ? `${((count / totalVisits) * 100).toFixed(1)}%`
+          : '0%'
+      }))
+      .sort((a, b) => b.active - a.active);
+  })();
+
+  const deviceData = (() => {
+    const now = new Date();
+    const startDate = new Date(now);
+
+    if (devicePeriod === 'Today') {
+      startDate.setHours(0, 0, 0, 0);
+    } else if (devicePeriod === 'Last Week') {
+      startDate.setDate(now.getDate() - 7);
+    } else if (devicePeriod === 'Last Month') {
+      startDate.setDate(now.getDate() - 30);
+    } else if (devicePeriod === 'Current Year') {
+      startDate.setMonth(0, 1);
+      startDate.setHours(0, 0, 0, 0);
+    } else if (devicePeriod === 'Current Week') {
+      const day = now.getDay();
+      const difference = day === 0 ? 6 : day - 1;
+
+      startDate.setDate(now.getDate() - difference);
+      startDate.setHours(0, 0, 0, 0);
+    }
+
+    const filteredVisits = pageVisits.filter(
+      (visit) => new Date(visit.visited_at) >= startDate
+    );
+
+    const counts = {
+      Desktop: 0,
+      Mobile: 0,
+      Tablet: 0
+    };
+
+    filteredVisits.forEach((visit) => {
+      if (counts[visit.device_type] !== undefined) {
+        counts[visit.device_type]++;
+      }
+    });
+
+    const total = Object.values(counts).reduce(
+      (sum, count) => sum + count,
+      0
+    );
+
+    return {
+      Desktop: counts.Desktop,
+      Mobile: counts.Mobile,
+      Tablet: counts.Tablet,
+      total
+    };
+  })();
 
   const exportReferrals = () => {
     const headers = ['Referral Source', 'Percentage'];
@@ -191,16 +242,66 @@ function Dashboard({ searchQuery }) {
     { country: 'Nepal', sessions: 30 }
   ];
 
-  const referralData = [
-    { name: 'www.google.com', percentage: '24.58%' },
-    { name: 'www.youtube.com', percentage: '17.51%' },
-    { name: 'www.meta.com', percentage: '23.05%' },
-    { name: 'www.medium.com', percentage: '12.22%' },
-    { name: 'Other', percentage: '17.58%' },
-    { name: 'www.linkedin.com', percentage: '9.45%' },
-    { name: 'www.reddit.com', percentage: '7.82%' },
-    { name: 'www.github.com', percentage: '5.64%' }
-  ];
+  const referralData = (() => {
+    const referralCounts = {};
+
+    pageVisits.forEach((visit) => {
+      const referrer = visit.referrer;
+
+      let source = 'Direct';
+
+      if (referrer) {
+        try {
+          const hostname = new URL(referrer).hostname.toLowerCase();
+
+          if (
+            hostname.includes('localhost') ||
+            hostname.includes('127.0.0.1')
+          ) {
+            source = 'Internal';
+          } else if (hostname.includes('google.')) {
+            source = 'Google';
+          } else if (hostname.includes('youtube.com')) {
+            source = 'YouTube';
+          } else if (
+            hostname.includes('facebook.com') ||
+            hostname.includes('meta.com')
+          ) {
+            source = 'Facebook';
+          } else if (hostname.includes('linkedin.com')) {
+            source = 'LinkedIn';
+          } else if (hostname.includes('reddit.com')) {
+            source = 'Reddit';
+          } else if (hostname.includes('github.com')) {
+            source = 'GitHub';
+          } else if (hostname.includes('medium.com')) {
+            source = 'Medium';
+          } else {
+            source = 'Other';
+          }
+        } catch {
+          source = 'Other';
+        }
+      }
+
+      referralCounts[source] = (referralCounts[source] || 0) + 1;
+    });
+
+    const totalVisits = Object.values(referralCounts).reduce(
+      (sum, count) => sum + count,
+      0
+    );
+
+    return Object.entries(referralCounts)
+      .map(([name, count]) => ({
+        name,
+        count,
+        percentage: totalVisits
+          ? `${((count / totalVisits) * 100).toFixed(2)}%`
+          : '0%'
+      }))
+      .sort((a, b) => b.count - a.count);
+  })();
 
   return (
     <div className="dashboard-page">
@@ -455,27 +556,39 @@ function Dashboard({ searchQuery }) {
             <div className="device-icon desktop">
               <Monitor size={24} />
             </div>
-            <p>Desktop Users</p>
-            <h2>78.56k</h2>
-            <span>2.08%</span>
+            <p>Desktop Visits</p>
+            <h2>{deviceData.Desktop.toLocaleString()}</h2>
+            <span>
+              {deviceData.total
+                ? `${((deviceData.Desktop / deviceData.total) * 100).toFixed(2)}%`
+                : '0%'}
+            </span>
           </div>
 
           <div className="device-item">
             <div className="device-icon mobile">
               <Smartphone size={24} />
             </div>
-            <p>Mobile Users</p>
-            <h2>105.02k</h2>
-            <span>10.52%</span>
+            <p>Mobile Visits</p>
+            <h2>{deviceData.Mobile.toLocaleString()}</h2>
+            <span>
+              {deviceData.total
+                ? `${((deviceData.Mobile / deviceData.total) * 100).toFixed(2)}%`
+                : '0%'}
+            </span>
           </div>
 
           <div className="device-item">
             <div className="device-icon tablet">
               <Tablet size={24} />
             </div>
-            <p>Tablet Users</p>
-            <h2>42.89k</h2>
-            <span>7.36%</span>
+            <p>Tablet Visits</p>
+            <h2>{deviceData.Tablet.toLocaleString()}</h2>
+            <span>
+              {deviceData.total
+                ? `${((deviceData.Tablet / deviceData.total) * 100).toFixed(2)}%`
+                : '0%'}
+            </span>
           </div>
         </div>
       </div>
@@ -496,8 +609,10 @@ function Dashboard({ searchQuery }) {
 
         <div className="referrals-summary">
           <div>
-            <p>Total Referrals Page</p>
-            <h2>725,800</h2>
+            <p>Total Referral Visits</p>
+            <h2>
+              {referralData.reduce((total, item) => total + item.count, 0).toLocaleString()}
+            </h2>
             <span>15.72% vs. previous month</span>
           </div>
         </div>
@@ -555,12 +670,12 @@ function Dashboard({ searchQuery }) {
               <tr>
                 <th>Active Page</th>
                 <th>Active</th>
-                <th>Users</th>
+                <th>% of Visits</th>
               </tr>
             </thead>
 
             <tbody>
-              {topPagesData[selectedPeriod].map((item) => (
+              {topPagesData.map((item) => (
                 <tr key={item.page}>
                   <td>{item.page}</td>
                   <td>{item.active}</td>

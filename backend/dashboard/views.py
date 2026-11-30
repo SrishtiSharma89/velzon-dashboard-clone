@@ -1,6 +1,9 @@
 from django.shortcuts import render
 
 # Create your views here.
+import json
+from urllib.request import urlopen
+from urllib.error import URLError
 from django.db.models import Sum, When
 from django.utils import timezone
 from datetime import timedelta
@@ -113,6 +116,24 @@ def order_list(request):
 
     return Response(serializer.data)
 
+def get_visitor_country(request):
+    ip_address = request.META.get('REMOTE_ADDR')
+
+    # Localhost cannot be geolocated
+    if not ip_address or ip_address in ['127.0.0.1', '::1']:
+        return 'Unknown'
+
+    try:
+        url = f'https://ipapi.co/{ip_address}/json/'
+
+        with urlopen(url, timeout=3) as response:
+            data = json.loads(response.read().decode('utf-8'))
+
+        return data.get('country_name') or 'Unknown'
+
+    except (URLError, TimeoutError, ValueError):
+        return 'Unknown'
+    
 @api_view(['GET', 'POST'])
 def page_visit_list(request):
 
@@ -121,7 +142,10 @@ def page_visit_list(request):
         serializer = PageVisitSerializer(data=request.data) #request.data receives the information sent by React. PageVisitSerializer validates that information.
 
         if serializer.is_valid():
-            serializer.save() #serializer.save() creates a new database record.
+            serializer.save(
+                country=get_visitor_country(request)
+            )
+
             return Response(
                 serializer.data,
                 status=status.HTTP_201_CREATED

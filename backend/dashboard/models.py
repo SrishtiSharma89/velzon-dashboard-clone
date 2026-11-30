@@ -83,6 +83,11 @@ class PageVisit(models.Model):
 
     device_type = models.CharField(max_length=50)
 
+    country = models.CharField(
+        max_length=100,
+        default='Unknown'
+    )
+
     visited_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
