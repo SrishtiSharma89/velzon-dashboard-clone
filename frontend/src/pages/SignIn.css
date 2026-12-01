@@ -1,0 +1,144 @@
+
+.signin-page {
+  min-height: 100vh;
+  background-color: #f3f3f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.signin-content {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  padding: 40px 35px;
+  border-radius: 8px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.signin-content h2 {
+  color: #495057;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.signin-content > p {
+  color: #878a99;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.signin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.signin-form-group label {
+  color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.signin-form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+}
+
+.signin-form-group input:focus {
+  border-color: #405189;
+}
+
+.signin-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: #495057;
+}
+
+.signin-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signin-options a {
+  color: #405189;
+  text-decoration: none;
+}
+
+.signin-options a:hover {
+  text-decoration: underline;
+}
+
+.signin-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #405189;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.signin-button:hover {
+  background-color: #364574;
+}
+
+.signin-signup-link {
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 0;
+  color: #878a99;
+  font-size: 14px;
+}
+
+.signin-signup-link a {
+  color: #405189;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signin-signup-link a:hover {
+  text-decoration: underline;
+}
+
+.signin-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #878a99;
+  font-size: 13px;
+}
+
+@media (max-width: 576px) {
+  .signin-content {
+    padding: 35px 22px;
+  }
+
+  .signin-content h2 {
+    font-size: 21px;
+  }
+
+  .signin-options {
+    flex-wrap: wrap;
+  }
+}

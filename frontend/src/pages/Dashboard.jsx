@@ -227,20 +227,90 @@ function Dashboard({ searchQuery }) {
     { duration: '61 - 120', sessions: '750', views: '1,600' },
     { duration: '121 - 240', sessions: '540', views: '1,040' }
   ];
-  const countrySessions = [
-    { country: 'Nepal', sessions: 85 },
-    { country: 'India', sessions: 72 },
-    { country: 'United States', sessions: 60 },
-    { country: 'China', sessions: 48 },
-    { country: 'United Kingdom', sessions: 35 }
-  ];
-  const audienceCountryData = [
-    { country: 'United States', sessions: 85 },
-    { country: 'India', sessions: 70 },
-    { country: 'United Kingdom', sessions: 55 },
-    { country: 'Canada', sessions: 40 },
-    { country: 'Nepal', sessions: 30 }
-  ];
+  const countrySessions = (() => {
+    const now = new Date();
+
+    const filteredVisits = pageVisits.filter((visit) => {
+      const visitDate = new Date(visit.visited_at);
+
+      if (countryPeriod === '1M') {
+        const oneMonthAgo = new Date();
+        oneMonthAgo.setMonth(now.getMonth() - 1);
+        return visitDate >= oneMonthAgo && visitDate <= now;
+      }
+
+      if (countryPeriod === '6M') {
+        const sixMonthsAgo = new Date();
+        sixMonthsAgo.setMonth(now.getMonth() - 6);
+        return visitDate >= sixMonthsAgo && visitDate <= now;
+      }
+
+      return true;
+    });
+
+    const countryCounts = {};
+
+    filteredVisits.forEach((visit) => {
+      const country = visit.country || 'Unknown';
+      countryCounts[country] = (countryCounts[country] || 0) + 1;
+    });
+
+    const totalVisits = filteredVisits.length;
+
+    return Object.entries(countryCounts)
+      .map(([country, count]) => ({
+        country,
+        sessions: totalVisits
+          ? Math.round((count / totalVisits) * 100)
+          : 0,
+      }))
+      .sort((a, b) => b.sessions - a.sessions);
+  })();
+
+  const audienceCountryData = (() => {
+    const now = new Date();
+    const startDate = new Date(now);
+
+    if (audienceCountryPeriod === 'Today') {
+      startDate.setHours(0, 0, 0, 0);
+    } else if (audienceCountryPeriod === 'Last Week') {
+      startDate.setDate(now.getDate() - 7);
+    } else if (audienceCountryPeriod === 'Last Month') {
+      startDate.setDate(now.getDate() - 30);
+    } else if (audienceCountryPeriod === 'Current Year') {
+      startDate.setMonth(0, 1);
+      startDate.setHours(0, 0, 0, 0);
+    } else if (audienceCountryPeriod === 'Current Week') {
+      const day = now.getDay();
+      const difference = day === 0 ? 6 : day - 1;
+
+      startDate.setDate(now.getDate() - difference);
+      startDate.setHours(0, 0, 0, 0);
+    }
+
+    const filteredVisits = pageVisits.filter(
+      (visit) => new Date(visit.visited_at) >= startDate
+    );
+
+    const countryCounts = {};
+
+    filteredVisits.forEach((visit) => {
+      const country = visit.country || 'Unknown';
+
+      countryCounts[country] = (countryCounts[country] || 0) + 1;
+    });
+
+    const totalVisits = filteredVisits.length;
+
+    return Object.entries(countryCounts)
+      .map(([country, count]) => ({
+        country,
+        sessions: totalVisits
+          ? Number(((count / totalVisits) * 100).toFixed(2))
+          : 0
+      }))
+      .sort((a, b) => b.sessions - a.sessions);
+  })();
 
   const referralData = (() => {
     const referralCounts = {};
@@ -395,7 +465,7 @@ function Dashboard({ searchQuery }) {
       {/* Sessions by Countries */}
       <div className="country-sessions-card">
         <div className="section-header">
-          <h3>Sessions by Countries</h3>
+          <h3>Visits by Countries</h3>
 
           <div className="country-filters">
             <button
@@ -499,7 +569,7 @@ function Dashboard({ searchQuery }) {
       {/* Audiences Sessions by Country */}
       <div className="audience-country-card">
         <div className="section-header">
-          <h3>Audiences Sessions by Country</h3>
+          <h3>Audiences Visits by Country</h3>
 
           <select
             className="period-select"

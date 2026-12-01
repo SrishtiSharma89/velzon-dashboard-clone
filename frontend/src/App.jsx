@@ -7,6 +7,9 @@ import Dashboard from './pages/Dashboard';
 import Logout from './pages/Logout';
 import trackPageVisit from './utils/trackPageVisit';
 
+import SignIn from './pages/SignIn';
+import SignUp from './pages/SignUp';
+
 import './App.css';
 
 function DashboardLayout() {
@@ -36,7 +39,8 @@ function DashboardLayout() {
       <div className="main-content">
         <Navbar
           searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}theme={theme}
+          onSearchChange={setSearchQuery}
+          theme={theme}
           onThemeChange={setTheme}
         />
 
@@ -50,6 +54,8 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<DashboardLayout />} />
+      <Route path="/auth-signin-basic" element={<SignIn />} />
+      <Route path="/auth-signup-basic" element={<SignUp />} />
       <Route path="/auth-logout-basic" element={<Logout />} />
     </Routes>
   );

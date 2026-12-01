@@ -45,9 +45,49 @@ function Navbar({
     setActiveDropdown(null);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setActiveDropdown(null);
-    navigate('/auth-logout-basic');
+
+    try {
+      const csrfResponse = await fetch(
+        'http://localhost:8000/api/dashboard/auth/csrf/',
+        { credentials: 'include' }
+      );
+
+      if (!csrfResponse.ok) {
+        throw new Error('Could not prepare logout request.');
+      }
+
+      const csrfToken = document.cookie
+        .split('; ')
+        .find((row) => row.startsWith('csrftoken='))
+        ?.split('=')[1];
+
+      if (!csrfToken) {
+        throw new Error('CSRF token not found.');
+      }
+
+      const response = await fetch(
+        'http://localhost:8000/api/dashboard/auth/signout/',
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'X-CSRFToken': csrfToken
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Logout failed.');
+      }
+
+      navigate('/auth-logout-basic');
+
+    } catch (error) {
+      console.error('Logout error:', error);
+      alert(error.message);
+    }
   };
 
   return (

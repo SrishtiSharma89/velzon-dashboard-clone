@@ -12,7 +12,7 @@ function Logout() {
           Thank you for using velzon admin template
         </p>
 
-        <Link to="/" className="logout-signin-button">
+        <Link to="/auth-signin-basic" className="logout-signin-button">
           Sign In
         </Link>
       </div>
