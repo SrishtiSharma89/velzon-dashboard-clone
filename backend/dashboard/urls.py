@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import dashboard_stats, product_list, customer_list, order_list, page_visit_list
-from .auth_views import csrf_token, signup, signin, signout
+from .auth_views import csrf_token, signup, signin, signout, check_auth
 
 urlpatterns = [
     path('stats/', dashboard_stats, name='dashboard_stats'),
@@ -12,4 +12,5 @@ urlpatterns = [
     path('auth/signup/', signup, name='signup'),
     path('auth/signin/', signin, name='signin'),
     path('auth/signout/', signout, name='signout'),
+    path('auth/check/', check_auth, name='check_auth'),
 ]

@@ -93,6 +93,13 @@ def signin(request):
 
         login(request, user)
 
+        remember_me = data.get('remember_me', False)
+
+        if remember_me:
+            request.session.set_expiry(60 * 60 * 24 * 14)
+        else:
+            request.session.set_expiry(0)
+
         return JsonResponse({
             'message': 'Signed in successfully.',
             'user': {
@@ -109,3 +116,20 @@ def signin(request):
 def signout(request):
     logout(request)
     return JsonResponse({'message': 'Signed out successfully.'})
+
+
+@require_GET
+def check_auth(request):
+    if request.user.is_authenticated:
+        return JsonResponse({
+            'authenticated': True,
+            'user': {
+                'name': request.user.first_name,
+                'email': request.user.email
+            }
+        })
+
+    return JsonResponse({
+        'authenticated': False
+    }, status=401)
+

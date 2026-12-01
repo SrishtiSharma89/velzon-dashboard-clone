@@ -6,7 +6,8 @@ function SignIn() {
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    password: '',
+    remember_me: false
     });
 
     const [error, setError] = useState('');
@@ -109,7 +110,17 @@ function SignIn() {
 
           <div className="signin-options">
             <label>
-              <input type="checkbox" />
+              <input
+                type="checkbox"
+                name="remember_me"
+                checked={formData.remember_me}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    remember_me: e.target.checked
+                  })
+                }
+              />
               Remember me
             </label>
 

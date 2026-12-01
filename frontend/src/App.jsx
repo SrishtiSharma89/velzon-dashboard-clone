@@ -9,6 +9,7 @@ import trackPageVisit from './utils/trackPageVisit';
 
 import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
+import ProtectedRoute from './components/ProtectedRoute';
 
 import './App.css';
 
@@ -53,7 +54,14 @@ function DashboardLayout() {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<DashboardLayout />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/auth-signin-basic" element={<SignIn />} />
       <Route path="/auth-signup-basic" element={<SignUp />} />
       <Route path="/auth-logout-basic" element={<Logout />} />
