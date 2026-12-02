@@ -13,6 +13,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 from django.contrib.auth import get_user_model
 from django.utils.http import urlsafe_base64_decode
+from django.core.mail import send_mail
 
 @require_GET
 @ensure_csrf_cookie
@@ -164,7 +165,19 @@ def password_reset_request(request):
                 f'{uid}/{token}/'
             )
 
-            print(f'Password reset link for {email}: {reset_link}')
+            send_mail(
+                subject='Velzon - Password Reset Request',
+                message=(
+                    f'Hello {user.username},\n\n'
+                    'We received a request to reset your password.\n\n'
+                    f'Click the link below to reset your password:\n{reset_link}\n\n'
+                    'If you did not request this, you can ignore this email.\n\n'
+                    'Thank you,\nVelzon Team'
+                ),
+                from_email=None,
+                recipient_list=[email],
+                fail_silently=False,
+            )
 
     return JsonResponse({
         'message': 'If an account with that email exists, '
