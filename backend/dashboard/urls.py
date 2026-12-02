@@ -1,7 +1,14 @@
 from django.urls import path
 from .views import dashboard_stats, product_list, customer_list, order_list, page_visit_list
-from .auth_views import csrf_token, signup, signin, signout, check_auth
-
+from .auth_views import (
+    csrf_token,
+    signup,
+    signin,
+    signout,
+    check_auth,
+    password_reset_request,
+    reset_password
+)
 urlpatterns = [
     path('stats/', dashboard_stats, name='dashboard_stats'),
     path('products/', product_list, name='product_list'),
@@ -13,4 +20,6 @@ urlpatterns = [
     path('auth/signin/', signin, name='signin'),
     path('auth/signout/', signout, name='signout'),
     path('auth/check/', check_auth, name='check_auth'),
+    path('auth/password-reset/',password_reset_request,name='password_reset_request'),
+    path('auth/reset-password/<uidb64>/<token>/',reset_password,name='reset_password'),
 ]

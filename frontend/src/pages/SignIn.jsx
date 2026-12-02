@@ -124,7 +124,9 @@ function SignIn() {
               Remember me
             </label>
 
-            <a href="#forgot-password">Forgot password?</a>
+            <Link to="/auth-pass-reset-basic">
+              Forgot password?
+            </Link>
           </div>
 
           {error && (

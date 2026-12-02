@@ -1,6 +1,9 @@
 
 import json
-
+from django.contrib.auth.forms import PasswordResetForm
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
@@ -8,7 +11,8 @@ from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
-
+from django.contrib.auth import get_user_model
+from django.utils.http import urlsafe_base64_decode
 
 @require_GET
 @ensure_csrf_cookie
@@ -133,3 +137,91 @@ def check_auth(request):
         'authenticated': False
     }, status=401)
 
+@require_POST
+def password_reset_request(request):
+    data = json.loads(request.body)
+
+    email = data.get('email', '').strip().lower()
+
+    if not email:
+        return JsonResponse(
+            {'error': 'Email is required.'},
+            status=400
+        )
+
+    form = PasswordResetForm({'email': email})
+
+    if form.is_valid():
+        users = form.get_users(email)
+
+        for user in users:
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+
+            token = default_token_generator.make_token(user)
+
+            reset_link = (
+                f'http://localhost:5173/auth-reset-password-basic/'
+                f'{uid}/{token}/'
+            )
+
+            print(f'Password reset link for {email}: {reset_link}')
+
+    return JsonResponse({
+        'message': 'If an account with that email exists, '
+                   'password reset instructions will be provided.'
+    })
+
+@require_POST
+def reset_password(request, uidb64, token):
+    try:
+        uid = urlsafe_base64_decode(uidb64).decode()
+        user = get_user_model().objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, get_user_model().DoesNotExist):
+        return JsonResponse(
+            {'error': 'Invalid password reset link.'},
+            status=400
+        )
+
+    if not default_token_generator.check_token(user, token):
+        return JsonResponse(
+            {'error': 'This password reset link is invalid or expired.'},
+            status=400
+        )
+
+    try:
+        data = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse(
+            {'error': 'Invalid request data.'},
+            status=400
+        )
+
+    password = data.get('password', '')
+    confirm_password = data.get('confirm_password', '')
+
+    if not password or not confirm_password:
+        return JsonResponse(
+            {'error': 'Both password fields are required.'},
+            status=400
+        )
+
+    if password != confirm_password:
+        return JsonResponse(
+            {'error': 'Passwords do not match.'},
+            status=400
+        )
+
+    try:
+        validate_password(password, user)
+    except ValidationError as error:
+        return JsonResponse(
+            {'error': list(error.messages)},
+            status=400
+        )
+
+    user.set_password(password)
+    user.save()
+
+    return JsonResponse({
+        'message': 'Your password has been reset successfully.'
+    })

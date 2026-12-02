@@ -9,7 +9,9 @@ import trackPageVisit from './utils/trackPageVisit';
 
 import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
+import ForgotPassword from './pages/ForgotPassword';
 import ProtectedRoute from './components/ProtectedRoute';
+import ResetPassword from './pages/ResetPassword';
 
 import './App.css';
 
@@ -62,7 +64,15 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/auth-reset-password-basic/:uid/:token"
+        element={<ResetPassword />}
+      />
       <Route path="/auth-signin-basic" element={<SignIn />} />
+      <Route
+        path="/auth-pass-reset-basic"
+        element={<ForgotPassword />}
+      />
       <Route path="/auth-signup-basic" element={<SignUp />} />
       <Route path="/auth-logout-basic" element={<Logout />} />
     </Routes>
