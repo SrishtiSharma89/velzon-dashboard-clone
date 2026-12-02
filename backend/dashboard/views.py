@@ -7,7 +7,8 @@ from urllib.error import URLError
 from django.db.models import Sum, When
 from django.utils import timezone
 from datetime import timedelta
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Order, Product, Customer, OrderItem, PageVisit
@@ -15,6 +16,7 @@ from .serializers import ProductSerializer, CustomerSerializer, OrderSerializer,
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def dashboard_stats(request):
 
     # Total customers and orders
@@ -86,6 +88,7 @@ def dashboard_stats(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def product_list(request):
 
     products = Product.objects.all()
@@ -95,6 +98,7 @@ def product_list(request):
     return Response(serializer.data)
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def customer_list(request):
 
     customers = Customer.objects.prefetch_related('orders')
@@ -104,6 +108,7 @@ def customer_list(request):
     return Response(serializer.data)
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def order_list(request):
 
     orders = Order.objects.select_related(
@@ -135,6 +140,7 @@ def get_visitor_country(request):
         return 'Unknown'
     
 @api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
 def page_visit_list(request):
 
     # Save a new page visit
