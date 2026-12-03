@@ -1,5 +1,5 @@
-const trackPageVisit = async () => {
 
+const trackPageVisit = async () => {
   // Detect device type
   const width = window.innerWidth;
 
@@ -16,12 +16,29 @@ const trackPageVisit = async () => {
   const referrer = document.referrer;
 
   try {
+    // Get CSRF token
+    await fetch('http://localhost:8000/api/dashboard/auth/csrf/', {
+      credentials: 'include'
+    });
+
+    const csrfToken = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith('csrftoken='))
+      ?.split('=')[1];
+
+    if (!csrfToken) {
+      throw new Error('CSRF token not found');
+    }
+
+    // Record page visit
     const response = await fetch(
-      'http://127.0.0.1:8000/api/dashboard/page-visits/',
+      'http://localhost:8000/api/dashboard/page-visits/',
       {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken
         },
         body: JSON.stringify({
           page,

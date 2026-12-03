@@ -4,8 +4,8 @@
 }
 
 .main-content {
-  margin-left: 0;
-  width: 100%;
+  margin-left: 250px;
+  width: calc(100% - 250px);
   min-height: 100vh;
   background-color: #f3f3f9;
 }

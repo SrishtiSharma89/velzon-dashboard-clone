@@ -1,21 +1,21 @@
 
 import { useState } from 'react';
+import { NavLink } from 'react-router';
 
 import {
   LayoutDashboard,
-  ShoppingCart,
-  Calendar,
-  MessageSquare,
-  FileText,
-  Layers,
   BarChart3,
+  KeyRound,
+  LogIn,
+  UserPlus,
+  LogOut,
   ChevronDown
 } from 'lucide-react';
 
 import './Sidebar.css';
 
 function Sidebar({ isOpen, onClose }) {
-  const [activeMenu, setActiveMenu] = useState(null);
+  const [activeMenu, setActiveMenu] = useState('dashboard');
 
   const toggleMenu = (menu) => {
     setActiveMenu(activeMenu === menu ? null : menu);
@@ -29,85 +29,107 @@ function Sidebar({ isOpen, onClose }) {
       </div>
 
       <div className="sidebar-menu">
+
         <p className="menu-title">MENU</p>
 
         <ul>
           <li>
             <div
-              className="menu-item active"
+              className="menu-item"
               onClick={() => toggleMenu('dashboard')}
             >
               <LayoutDashboard size={18} />
               <span>Dashboard</span>
-              <ChevronDown size={15} />
+
+              <ChevronDown
+                size={15}
+                style={{
+                  marginLeft: 'auto',
+                  transform:
+                    activeMenu === 'dashboard'
+                      ? 'rotate(180deg)'
+                      : 'rotate(0deg)'
+                }}
+              />
             </div>
 
             {activeMenu === 'dashboard' && (
               <ul className="submenu">
-                <li>Analytics</li>
-                <li>CRM</li>
-                <li>Ecommerce Dashboard</li>
+                <li>
+                  <NavLink
+                    to="/dashboard-analytics"
+                    end
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <BarChart3 size={15} />
+                    <span>Analytics</span>
+                  </NavLink>
+                </li>
               </ul>
             )}
           </li>
+        </ul>
 
+        <p className="menu-title">PAGES</p>
+
+        <ul>
           <li>
             <div
               className="menu-item"
-              onClick={() => toggleMenu('ecommerce')}
+              onClick={() => toggleMenu('authentication')}
             >
-              <ShoppingCart size={18} />
-              <span>Ecommerce</span>
-              <ChevronDown size={15} />
+              <KeyRound size={18} />
+              <span>Authentication</span>
+
+              <ChevronDown
+                size={15}
+                style={{
+                  marginLeft: 'auto',
+                  transform:
+                    activeMenu === 'authentication'
+                      ? 'rotate(180deg)'
+                      : 'rotate(0deg)'
+                }}
+              />
             </div>
 
-            {activeMenu === 'ecommerce' && (
+            {activeMenu === 'authentication' && (
               <ul className="submenu">
-                <li>Products</li>
-                <li>Orders</li>
-                <li>Customers</li>
+
+                <li>
+                  <NavLink to="/auth-signin-basic" onClick={onClose}>
+                    <LogIn size={15} />
+                    <span>Sign In</span>
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/auth-signup-basic" onClick={onClose}>
+                    <UserPlus size={15} />
+                    <span>Sign Up</span>
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/auth-pass-reset-basic" onClick={onClose}>
+                    <KeyRound size={15} />
+                    <span>Forgot Password</span>
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/auth-logout-basic" onClick={onClose}>
+                    <LogOut size={15} />
+                    <span>Logout</span>
+                  </NavLink>
+                </li>
+
               </ul>
             )}
           </li>
-
-          <li>
-            <div className="menu-item">
-              <Calendar size={18} />
-              <span>Calendar</span>
-            </div>
-          </li>
-
-          <li>
-            <div className="menu-item">
-              <MessageSquare size={18} />
-              <span>Chat</span>
-            </div>
-          </li>
-
-          <li>
-            <div className="menu-item">
-              <FileText size={18} />
-              <span>Pages</span>
-              <ChevronDown size={15} />
-            </div>
-          </li>
-
-          <li>
-            <div className="menu-item">
-              <Layers size={18} />
-              <span>Components</span>
-              <ChevronDown size={15} />
-            </div>
-          </li>
-
-          <li>
-            <div className="menu-item">
-              <BarChart3 size={18} />
-              <span>Charts</span>
-              <ChevronDown size={15} />
-            </div>
-          </li>
         </ul>
+
       </div>
     </aside>
   );

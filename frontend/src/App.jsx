@@ -1,7 +1,5 @@
-
 import { useEffect, useState, useRef } from 'react';
-import { Routes, Route } from 'react-router';
-
+import { Routes, Route, Navigate } from 'react-router';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
 import Logout from './pages/Logout';
@@ -12,6 +10,7 @@ import SignUp from './pages/SignUp';
 import ForgotPassword from './pages/ForgotPassword';
 import ProtectedRoute from './components/ProtectedRoute';
 import ResetPassword from './pages/ResetPassword';
+import Sidebar from './components/Sidebar';
 
 import './App.css';
 
@@ -38,8 +37,10 @@ function DashboardLayout() {
   }, [theme]);
 
   return (
-    <div className="dashboard-layout">
-      <div className="main-content">
+  <div className="dashboard-layout">
+    <Sidebar />
+
+    <div className="main-content">
         <Navbar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -58,6 +59,11 @@ function App() {
     <Routes>
       <Route
         path="/"
+        element={<Navigate to="/dashboard-analytics" replace />}
+      />
+
+      <Route
+        path="/dashboard-analytics"
         element={
           <ProtectedRoute>
             <DashboardLayout />

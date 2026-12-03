@@ -21,7 +21,9 @@ function Dashboard({ searchQuery }) {
   const [devicePeriod, setDevicePeriod] = useState('Current Week');
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/dashboard/stats/')
+    fetch('http://localhost:8000/api/dashboard/stats/', {
+      credentials: 'include'
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch dashboard statistics');
@@ -41,7 +43,9 @@ function Dashboard({ searchQuery }) {
   }, []);
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/dashboard/page-visits/')
+    fetch('http://localhost:8000/api/dashboard/page-visits/', {
+      credentials: 'include'
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch page visits');
