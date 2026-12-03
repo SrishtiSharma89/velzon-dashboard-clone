@@ -1,23 +1,11 @@
-
-.signup-page {
-  min-height: 100vh;
-  background-color: #f3f3f9;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 40px 20px;
-  font-family: Arial, sans-serif;
-}
-
 .signup-content {
   width: 100%;
-  max-width: 480px;
+  max-width: 420px;
   background-color: #ffffff;
-  padding: 40px 35px;
+  padding: 32px 30px;
   border-radius: 8px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
 }
 
 .signup-content h2 {
@@ -93,16 +81,6 @@
 
 .signup-signin-link a:hover {
   text-decoration: underline;
-}
-
-.signup-footer {
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: #878a99;
-  font-size: 13px;
 }
 
 @media (max-width: 576px) {

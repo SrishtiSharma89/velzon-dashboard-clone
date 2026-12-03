@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import './SignUp.css';
+import AuthLayout from '../components/AuthLayout';
 
 function SignUp() {
     const navigate = useNavigate();
@@ -79,7 +80,7 @@ function SignUp() {
         };
 
   return (
-    <div className="signup-page">
+    <AuthLayout>
 
       <div className="signup-content">
         <h2>Create New Account</h2>
@@ -156,13 +157,9 @@ function SignUp() {
           Already have an account?{' '}
           <Link to="/auth-signin-basic">Sign In</Link>
         </p>
-      </div>
+        </div>
 
-      <footer className="signup-footer">
-        © Velzon. Crafted with by Themesbrand
-      </footer>
-
-    </div>
+  </AuthLayout>
   );
 }
 

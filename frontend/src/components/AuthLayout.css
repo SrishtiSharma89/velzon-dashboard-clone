@@ -1,0 +1,125 @@
+.auth-page {
+  min-height: 100vh;
+  background-color: #f3f3f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  padding-bottom: 75px;
+  box-sizing: border-box;
+}
+
+/* Background hero section */
+.auth-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 430px;
+  background:
+    linear-gradient(rgba(52, 76, 137, 0.82), rgba(52, 76, 137, 0.82)),
+    url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85')
+    center center / cover no-repeat;
+}
+
+/* Curved white transition */
+.auth-hero::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  bottom: -1px;
+  width: 110%;
+  height: 110px;
+  background-color: #f3f3f9;
+  clip-path: polygon(
+    0 25%,
+    15% 55%,
+    35% 85%,
+    50% 100%,
+    65% 85%,
+    85% 55%,
+    100% 25%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Velzon branding */
+.auth-brand {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 85px;
+}
+
+.auth-brand h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+.auth-brand p {
+  color: #d5d9e8;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* Authentication card area */
+.auth-main {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  margin-top: 65px;
+  box-sizing: border-box;
+}
+
+/* Shared footer */
+.auth-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #878a99;
+  font-size: 14px;
+}
+
+.auth-footer span {
+  color: #f06548;
+}
+
+@media (max-width: 576px) {
+  .auth-hero {
+    height: 390px;
+  }
+
+  .auth-brand {
+    padding-top: 65px;
+  }
+
+  .auth-brand h1 {
+    font-size: 27px;
+  }
+
+  .auth-brand p {
+    font-size: 14px;
+  }
+
+  .auth-main {
+    margin-top: 55px;
+  }
+
+  .auth-footer {
+    font-size: 12px;
+  }
+}
