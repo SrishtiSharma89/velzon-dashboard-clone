@@ -394,6 +394,8 @@ function Dashboard({ searchQuery }) {
         </div>
       </div>
 
+      {/* First Row - Left Section */}
+      <div className="overview-left">
       {/* Trial Notice */}
       <div className="trial-banner">
         <div>
@@ -433,6 +435,9 @@ function Dashboard({ searchQuery }) {
           );
         })}
       </div>
+      </div>
+    
+
       {/* Live Users By Country */}
       <div className="live-users-card">
         <div className="section-header">
@@ -570,6 +575,7 @@ function Dashboard({ searchQuery }) {
           </div>
         </div>
       </div>
+      
       {/* Audiences Sessions by Country */}
       <div className="audience-country-card">
         <div className="section-header">

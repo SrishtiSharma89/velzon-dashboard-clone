@@ -1812,3 +1812,72 @@
   color: var(--text-primary);
   border-color: var(--border-color);
 }
+
+/* First Row - Overview Section */
+
+.overview-left {
+  grid-column: span 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-width: 0;
+  align-content: start;
+}
+
+.overview-left .trial-banner {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.overview-left .analytics-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.overview-left .analytics-card {
+  min-height: 105px;
+  padding: 15px;
+}
+
+/* First Row - Country Cards */
+
+.live-users-card {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.country-sessions-card {
+  grid-column: span 3;
+  min-width: 0;
+}
+
+/* Second Row - Audience Cards */
+
+.audiences-metrics-card {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.audience-country-card {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.device-users-card {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+/* Third Row - Referral and Pages Cards */
+
+.referrals-card {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.top-pages-card {
+  grid-column: span 8;
+  min-width: 0;
+}
