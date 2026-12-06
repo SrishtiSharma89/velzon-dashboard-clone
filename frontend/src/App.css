@@ -1881,3 +1881,143 @@
   grid-column: span 8;
   min-width: 0;
 }
+
+/* Live Users - World Map and Table */
+
+.live-users-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.live-users-map {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.world-map-container {
+  width: 100%;
+}
+
+.live-users-content .table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.live-users-content .analytics-table {
+  width: 100%;
+  min-width: 220px;
+  font-size: 11px;
+}
+
+.live-users-content .analytics-table th,
+.live-users-content .analytics-table td {
+  padding: 9px 5px;
+}
+
+
+.audiences-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.audience-metric {
+  min-width: 0;
+  padding: 16px;
+  background: #f3f6f9;
+  border-radius: 8px;
+}
+
+.metric-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.metric-heading p {
+  margin: 0;
+  color: #878a99;
+  font-size: 12px;
+}
+
+.metric-icon {
+  color: #405189;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.audience-metric h2 {
+  margin: 12px 0;
+  color: #343a40;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.metric-progress {
+  height: 5px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: #e2e6eb;
+  border-radius: 10px;
+}
+
+.metric-progress-fill {
+  height: 100%;
+  background: #405189;
+  border-radius: 10px;
+}
+
+.metric-growth {
+  color: #0ab39c;
+  font-size: 10px;
+}
+
+/* Dashboard responsive layout */
+@media (max-width: 1200px) {
+  .overview-left {
+    grid-column: span 12;
+  }
+
+  .live-users-card,
+  .country-sessions-card,
+  .audiences-metrics-card,
+  .audience-country-card,
+  .device-users-card,
+  .referrals-card,
+  .top-pages-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .overview-left,
+  .live-users-card,
+  .country-sessions-card,
+  .audiences-metrics-card,
+  .audience-country-card,
+  .device-users-card,
+  .referrals-card,
+  .top-pages-card {
+    grid-column: span 12;
+  }
+
+  .live-users-content {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-left .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-left .analytics-stats {
+    grid-template-columns: 1fr;
+  }
+}

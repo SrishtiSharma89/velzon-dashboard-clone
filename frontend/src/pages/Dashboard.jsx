@@ -11,6 +11,7 @@ import {
   Tablet
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import WorldMap from '../components/WorldMap';
 
 function Dashboard({ searchQuery }) {
   const [stats, setStats] = useState(null);
@@ -448,6 +449,12 @@ function Dashboard({ searchQuery }) {
           </button>
         </div>
 
+        <div className="live-users-content">
+
+        <div className="live-users-map">
+          <WorldMap />
+        </div>
+
         <div className="table-wrapper">
           <table className="analytics-table">
             <thead>
@@ -469,6 +476,8 @@ function Dashboard({ searchQuery }) {
             </tbody>
           </table>
         </div>
+
+      </div>
       </div>
 
       {/* Sessions by Countries */}
@@ -555,25 +564,45 @@ function Dashboard({ searchQuery }) {
           </div>
         </div>
 
+        
         <div className="audiences-metrics-grid">
           <div className="audience-metric">
-            <p>Avg. Session</p>
+            <div className="metric-heading">
+              <p>Avg. Session</p>
+              <span className="metric-icon">◷</span>
+            </div>
             <h2>0</h2>
+            <div className="metric-progress">
+              <div className="metric-progress-fill" style={{ width: '49%' }}></div>
+            </div>
             <span className="metric-growth">49% vs. previous period</span>
           </div>
 
           <div className="audience-metric">
-            <p>Conversion Rate</p>
+            <div className="metric-heading">
+              <p>Conversion Rate</p>
+              <span className="metric-icon">%</span>
+            </div>
             <h2>0%</h2>
+            <div className="metric-progress">
+              <div className="metric-progress-fill" style={{ width: '60%' }}></div>
+            </div>
             <span className="metric-growth">60% vs. previous period</span>
           </div>
 
           <div className="audience-metric">
-            <p>Avg. Session Duration</p>
+            <div className="metric-heading">
+              <p>Avg. Session Duration</p>
+              <span className="metric-icon">◴</span>
+            </div>
             <h2>0m 0sec</h2>
+            <div className="metric-progress">
+              <div className="metric-progress-fill" style={{ width: '37%' }}></div>
+            </div>
             <span className="metric-growth">37% vs. previous period</span>
           </div>
         </div>
+
       </div>
       
       {/* Audiences Sessions by Country */}
