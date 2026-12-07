@@ -2021,3 +2021,308 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================
+   ANALYTICS PAGE — FINAL LAYOUT OVERRIDES
+========================================= */
+
+.dashboard-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.dashboard-page > * {
+  min-width: 0;
+}
+
+/* Page heading */
+.dashboard-page > .dashboard-heading {
+  grid-column: 1 / -1;
+}
+
+/* First row */
+.dashboard-page .overview-left {
+  grid-column: span 5;
+  min-width: 0;
+}
+
+.dashboard-page .live-users-card {
+  grid-column: span 4;
+  margin-top: 0;
+  min-width: 0;
+}
+
+.dashboard-page .country-sessions-card {
+  grid-column: span 3;
+  margin-top: 0;
+  min-width: 0;
+}
+
+/* Second row */
+.dashboard-page .audiences-metrics-card,
+.dashboard-page .audience-country-card,
+.dashboard-page .device-users-card {
+  grid-column: span 4;
+  margin-top: 0;
+  min-width: 0;
+}
+
+/* Third row */
+.dashboard-page .referrals-card {
+  grid-column: span 4;
+  margin-top: 0;
+  min-width: 0;
+}
+
+.dashboard-page .top-pages-card {
+  grid-column: span 8;
+  margin-top: 0;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+/* Summary cards inside overview */
+.dashboard-page .overview-left .trial-banner,
+.dashboard-page .overview-left .analytics-stats {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.dashboard-page .overview-left .analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Medium screens */
+@media (max-width: 1200px) {
+  .dashboard-page .overview-left {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-page .live-users-card,
+  .dashboard-page .country-sessions-card,
+  .dashboard-page .audiences-metrics-card,
+  .dashboard-page .audience-country-card,
+  .dashboard-page .device-users-card,
+  .dashboard-page .referrals-card,
+  .dashboard-page .top-pages-card {
+    grid-column: span 6;
+  }
+}
+
+/* Mobile and tablet */
+@media (max-width: 768px) {
+  .dashboard-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dashboard-page > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  .dashboard-page .overview-left .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .live-users-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-page .overview-left .analytics-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark mode for audience metric panels */
+:root[data-theme="dark"] .dashboard-page .audience-metric {
+  background: var(--table-header-bg);
+}
+
+
+/* =========================================
+   GLOBAL DASHBOARD DARK MODE
+========================================= */
+
+:root[data-theme="dark"] .dashboard-layout {
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .main-content {
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+/* Dashboard page backgrounds */
+:root[data-theme="dark"] .dashboard-page,
+:root[data-theme="dark"] .dashboard-content {
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+/* Cards across all dashboard pages */
+:root[data-theme="dark"] .main-content [class*="-card"] {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Headings */
+:root[data-theme="dark"] .main-content h1,
+:root[data-theme="dark"] .main-content h2,
+:root[data-theme="dark"] .main-content h3,
+:root[data-theme="dark"] .main-content h4,
+:root[data-theme="dark"] .main-content h5 {
+  color: var(--text-primary);
+}
+
+/* General secondary text */
+:root[data-theme="dark"] .main-content p,
+:root[data-theme="dark"] .main-content label {
+  color: var(--text-secondary);
+}
+
+/* Tables */
+:root[data-theme="dark"] .main-content table th {
+  background-color: var(--table-header-bg);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .main-content table td {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .main-content table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Inputs and dropdowns */
+:root[data-theme="dark"] .main-content input,
+:root[data-theme="dark"] .main-content select,
+:root[data-theme="dark"] .main-content textarea {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .main-content input::placeholder,
+:root[data-theme="dark"] .main-content textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Common separators */
+:root[data-theme="dark"] .main-content hr,
+:root[data-theme="dark"] .main-content [class*="divider"] {
+  border-color: var(--border-color);
+}
+
+
+/* =========================================
+   FIX WHITE PAGE BACKGROUNDS IN DARK MODE
+========================================= */
+
+:root[data-theme="dark"] body {
+  background-color: #212529;
+}
+
+:root[data-theme="dark"] #root {
+  min-height: 100vh;
+  background-color: #212529;
+}
+
+:root[data-theme="dark"] .dashboard-layout,
+:root[data-theme="dark"] .main-content,
+:root[data-theme="dark"] .dashboard-page,
+:root[data-theme="dark"] .dashboard-content {
+  background-color: #212529 !important;
+}
+
+/* Common page-level wrappers */
+:root[data-theme="dark"] .main-content > div,
+:root[data-theme="dark"] .dashboard-page > div {
+  background-color: transparent;
+}
+
+/* Keep actual cards dark */
+:root[data-theme="dark"] .main-content [class*="-card"],
+:root[data-theme="dark"] .main-content [class*="-container"] {
+  background-color: #2a3042;
+}
+
+/* Preserve colored status and icon backgrounds */
+:root[data-theme="dark"] .main-content .stat-icon,
+:root[data-theme="dark"] .main-content .device-icon {
+  background-color: inherit;
+}
+
+
+/* =========================================
+   JOB & BLOG — BOOTSTRAP DARK MODE VARIABLES
+========================================= */
+
+:root[data-theme="dark"] {
+  --bs-body-bg: #212529;
+  --bs-body-color: #e9ecef;
+  --bs-card-bg: #2a3042;
+  --bs-border-color: #32394e;
+}
+
+/* Job dashboard */
+:root[data-theme="dark"] .job-dashboard {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+:root[data-theme="dark"] .job-stat-card,
+:root[data-theme="dark"] .job-section,
+:root[data-theme="dark"] .job-panel {
+  background: var(--bs-card-bg);
+  border-color: var(--bs-border-color);
+}
+
+/* Blog dashboard */
+:root[data-theme="dark"] .blog-dashboard {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+:root[data-theme="dark"] .blog-stat-card,
+:root[data-theme="dark"] .blog-panel {
+  background: var(--bs-card-bg);
+  border-color: var(--bs-border-color);
+}
+
+/* Nested Job sections */
+:root[data-theme="dark"] .job-company-card,
+:root[data-theme="dark"] .job-recommend-card {
+  background: var(--bs-card-bg);
+  border-color: var(--bs-border-color);
+}
+
+/* Nested Blog sections */
+:root[data-theme="dark"] .blog-comment-card {
+  background: var(--bs-card-bg);
+  border-color: var(--bs-border-color);
+}
+
+/* Tables */
+:root[data-theme="dark"] .job-table th,
+:root[data-theme="dark"] .blog-table th {
+  background: #32394e;
+  color: #a6b0cf;
+}
+
+:root[data-theme="dark"] .job-table td,
+:root[data-theme="dark"] .blog-table td {
+  color: #e9ecef;
+  border-color: var(--bs-border-color);
+}

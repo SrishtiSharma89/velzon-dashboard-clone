@@ -13,6 +13,10 @@ import {
   ShoppingCart,
   Store,
   BriefcaseBusiness,
+  Bitcoin,
+  FolderKanban,
+  Newspaper,
+  Image,
 } from 'lucide-react';
 
 import './Sidebar.css';
@@ -87,6 +91,56 @@ function Sidebar({ isOpen, onClose }) {
                   >
                     <BriefcaseBusiness size={15} />
                     <span>CRM</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-crypto"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Bitcoin size={15} />
+                    <span>Crypto</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-projects"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <FolderKanban size={15} />
+                    <span>Projects</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-job"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <BriefcaseBusiness size={15} />
+                    <span>Job</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-blog"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Newspaper size={15} />
+                    <span>Blog</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-nft"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Image size={15} />
+                    <span>NFT</span>
                   </NavLink>
                 </li>
               </ul>

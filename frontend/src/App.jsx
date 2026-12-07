@@ -13,6 +13,11 @@ import ResetPassword from './pages/ResetPassword';
 import Sidebar from './components/Sidebar';
 import Ecommerce from './pages/Ecommerce';
 import CRM from './pages/CRM';
+import Crypto from './pages/Crypto';
+import Projects from './pages/Projects';
+import Job from './pages/Job';
+import Blog from './pages/Blog';
+import NFT from './pages/NFT';
 
 import './App.css';
 
@@ -88,6 +93,56 @@ function App() {
           <ProtectedRoute>
             <DashboardLayout>
               <CRM />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-crypto"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Crypto />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-projects"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Projects />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-job"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Job />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-blog"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Blog />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-nft"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <NFT />
             </DashboardLayout>
           </ProtectedRoute>
         }

@@ -5,7 +5,7 @@ import { initReactI18next } from 'react-i18next';
 const resources = {
   en: {
     translation: {
-      search: 'Search orders...',
+      search: 'Search...',
       notifications: 'Notifications',
       myAccount: 'My Account',
       settings: 'Settings',
@@ -23,7 +23,7 @@ const resources = {
 
   es: {
     translation: {
-      search: 'Buscar pedidos...',
+      search: 'Buscar...',
       notifications: 'Notificaciones',
       myAccount: 'Mi cuenta',
       settings: 'Configuración',
@@ -41,7 +41,7 @@ const resources = {
 
   de: {
     translation: {
-      search: 'Bestellungen suchen...',
+      search: 'Bestellungen...',
       notifications: 'Benachrichtigungen',
       myAccount: 'Mein Konto',
       settings: 'Einstellungen',
@@ -59,7 +59,7 @@ const resources = {
 
   it: {
     translation: {
-      search: 'Cerca ordini...',
+      search: 'Cerca...',
       notifications: 'Notifiche',
       myAccount: 'Il mio account',
       settings: 'Impostazioni',
@@ -77,7 +77,7 @@ const resources = {
 
   ru: {
     translation: {
-      search: 'Поиск заказов...',
+      search: 'Поиск...',
       notifications: 'Уведомления',
       myAccount: 'Мой аккаунт',
       settings: 'Настройки',
