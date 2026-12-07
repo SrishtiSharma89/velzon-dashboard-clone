@@ -11,10 +11,12 @@ import ForgotPassword from './pages/ForgotPassword';
 import ProtectedRoute from './components/ProtectedRoute';
 import ResetPassword from './pages/ResetPassword';
 import Sidebar from './components/Sidebar';
+import Ecommerce from './pages/Ecommerce';
+import CRM from './pages/CRM';
 
 import './App.css';
 
-function DashboardLayout() {
+function DashboardLayout({ children }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('dashboard-theme') || 'light';
@@ -48,7 +50,7 @@ function DashboardLayout() {
           onThemeChange={setTheme}
         />
 
-        <Dashboard searchQuery={searchQuery} />
+        {children || <Dashboard searchQuery={searchQuery} />}
       </div>
     </div>
   );
@@ -67,6 +69,26 @@ function App() {
         element={
           <ProtectedRoute>
             <DashboardLayout />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-ecommerce"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <Ecommerce />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard-crm"
+        element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <CRM />
+            </DashboardLayout>
           </ProtectedRoute>
         }
       />

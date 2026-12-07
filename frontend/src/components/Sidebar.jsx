@@ -9,7 +9,10 @@ import {
   LogIn,
   UserPlus,
   LogOut,
-  ChevronDown
+  ChevronDown,
+  ShoppingCart,
+  Store,
+  BriefcaseBusiness,
 } from 'lucide-react';
 
 import './Sidebar.css';
@@ -64,6 +67,26 @@ function Sidebar({ isOpen, onClose }) {
                   >
                     <BarChart3 size={15} />
                     <span>Analytics</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-ecommerce"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <ShoppingCart size={15} />
+                    <span>E-commerce</span>
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/dashboard-crm"
+                    onClick={onClose}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <BriefcaseBusiness size={15} />
+                    <span>CRM</span>
                   </NavLink>
                 </li>
               </ul>
