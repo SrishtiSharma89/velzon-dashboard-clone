@@ -120,3 +120,15 @@
     flex-wrap: wrap;
   }
 }
+
+/* Authentication error messages */
+.auth-error {
+  color: #f06548;
+  background-color: #fef0ed;
+  border: 1px solid #fbd5cd;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}

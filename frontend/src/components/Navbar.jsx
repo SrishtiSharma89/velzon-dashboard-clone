@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import {
   Search,
+  Menu,
   Globe,
   Bell,
   ChevronDown,
@@ -20,7 +21,8 @@ function Navbar({
   searchQuery,
   onSearchChange,
   theme,
-  onThemeChange
+  onThemeChange,
+  onToggleSidebar
 }) {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [activePanel, setActivePanel] = useState(null);
@@ -92,7 +94,14 @@ function Navbar({
 
   return (
     <header className="navbar">
-
+      <button
+        type="button"
+        className="mobile-menu-button"
+        aria-label="Open sidebar"
+        onClick={onToggleSidebar}
+      >
+        <Menu size={22} />
+      </button>
       <div className="navbar-search">
         <Search size={18} />
         <input
@@ -168,7 +177,7 @@ function Navbar({
         <div className="dropdown-container">
           <button
             className="navbar-icon notification-button"
-            aria-label={t('notifications')}
+            aria-label={`${t('notifications')}: 3`}
             onClick={() =>
               setActiveDropdown(
                 activeDropdown === 'notifications' ? null : 'notifications'
@@ -176,7 +185,7 @@ function Navbar({
             }
           >
             <Bell size={19} />
-            <span className="notification-dot"></span>
+            <span className="notification-count">3</span>
           </button>
 
           {activeDropdown === 'notifications' && (
@@ -198,7 +207,7 @@ function Navbar({
             }
           >
             <img
-              src="https://i.pravatar.cc/40"
+              src="https://i.pravatar.cc/40?img=47"
               alt="User profile"
             />
 
@@ -269,8 +278,8 @@ function Navbar({
             {activePanel === 'account' ? (
               <div className="profile-panel-content">
                 <img
-                  src="https://i.pravatar.cc/80"
-                  alt="Profile"
+                  src="https://i.pravatar.cc/40?img=47"
+                  alt="profile"
                 />
                 <h3>SRISHTI SHARMA</h3>
                 <p>{t('founder')}</p>

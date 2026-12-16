@@ -26,6 +26,7 @@ function DashboardLayout({ children }) {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('dashboard-theme') || 'light';
   });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const hasTrackedVisit = useRef(false);
 
   useEffect(() => {
@@ -45,7 +46,17 @@ function DashboardLayout({ children }) {
 
   return (
   <div className="dashboard-layout">
-    <Sidebar />
+    <Sidebar
+      isOpen={sidebarOpen}
+      onClose={() => setSidebarOpen(false)}
+    />
+
+    {sidebarOpen && (
+      <div
+        className="sidebar-overlay"
+        onClick={() => setSidebarOpen(false)}
+      />
+    )}
 
     <div className="main-content">
         <Navbar
@@ -53,6 +64,7 @@ function DashboardLayout({ children }) {
           onSearchChange={setSearchQuery}
           theme={theme}
           onThemeChange={setTheme}
+          onToggleSidebar={() => setSidebarOpen(true)}
         />
 
         {children || <Dashboard searchQuery={searchQuery} />}
