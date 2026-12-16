@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.db import models
 
 class Product(models.Model):
@@ -92,3 +93,24 @@ class PageVisit(models.Model):
 
     def __str__(self):
         return f"{self.page} - {self.device_type}"
+
+
+class EmailOTP(models.Model):
+    user = models.OneToOneField(
+        'auth.User',
+        on_delete=models.CASCADE,
+        related_name='email_otp'
+    )
+
+    otp_hash = models.CharField(max_length=128)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    expires_at = models.DateTimeField()
+
+    attempts = models.PositiveIntegerField(default=0)
+
+    last_sent_at = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"Email OTP for {self.user.email}"

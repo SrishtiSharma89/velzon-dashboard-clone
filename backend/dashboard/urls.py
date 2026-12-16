@@ -3,6 +3,8 @@ from .views import dashboard_stats, product_list, customer_list, order_list, pag
 from .auth_views import (
     csrf_token,
     signup,
+    verify_signup_otp,
+    resend_signup_otp,
     signin,
     signout,
     check_auth,
@@ -17,6 +19,8 @@ urlpatterns = [
     path('page-visits/', page_visit_list, name='page_visit_list'),
     path('auth/csrf/', csrf_token, name='csrf_token'),
     path('auth/signup/', signup, name='signup'),
+    path('auth/verify-signup-otp/', verify_signup_otp, name='verify_signup_otp'),
+    path('auth/resend-signup-otp/', resend_signup_otp, name='resend_signup_otp'),
     path('auth/signin/', signin, name='signin'),
     path('auth/signout/', signout, name='signout'),
     path('auth/check/', check_auth, name='check_auth'),

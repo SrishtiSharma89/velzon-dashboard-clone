@@ -92,3 +92,35 @@
     font-size: 21px;
   }
 }
+
+.otp-input {
+    text-align: center;
+    letter-spacing: 8px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.auth-success {
+    color: #0ab39c;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.signup-resend {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.signup-resend button {
+    border: none;
+    background: none;
+    color: #405189;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signup-resend button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
